@@ -28,7 +28,8 @@ with_code=0
 while IFS= read -r page; do
   if grep -q '<pre' "$page"; then
     with_code=$((with_code + 1))
-    grep -q 'assets/js/code-blocks.js' "$page" || fail "$page: code block script is not loaded."
+    grep -q 'assets/js/code-blocks.js?v=[0-9]' "$page" || fail "$page: code block script is not loaded with a version."
+    grep -q 'assets/css/style.css?v=[0-9]' "$page" || fail "$page: stylesheet needs a version, or browsers keep the old one after a deploy."
   fi
 done <<EOF
 $pages
