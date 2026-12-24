@@ -62,16 +62,16 @@ check-runners:
 	scripts/test-check-workflow-runners.sh
 
 review:
-	@command -v yanki-shakedko-review >/dev/null || { echo "Private review tooling is not installed." >&2; exit 2; }
-	@yanki-shakedko-review start "$(CURDIR)"
+	@command -v shakedko-review >/dev/null || { echo "Private review tooling is not installed." >&2; exit 2; }
+	@shakedko-review start "$(CURDIR)"
 
 review-stop:
-	@command -v yanki-shakedko-review >/dev/null || { echo "Private review tooling is not installed." >&2; exit 2; }
-	@yanki-shakedko-review stop "$(CURDIR)"
+	@command -v shakedko-review >/dev/null || { echo "Private review tooling is not installed." >&2; exit 2; }
+	@shakedko-review stop "$(CURDIR)"
 
 review-status:
-	@command -v yanki-shakedko-review >/dev/null || { echo "Private review tooling is not installed." >&2; exit 2; }
-	@yanki-shakedko-review status "$(CURDIR)"
+	@command -v shakedko-review >/dev/null || { echo "Private review tooling is not installed." >&2; exit 2; }
+	@shakedko-review status "$(CURDIR)"
 
 # Clean generated files
 clean:

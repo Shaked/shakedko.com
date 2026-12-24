@@ -36,7 +36,7 @@ printf 'Read AGENTS.md\n' > "$fixture/work/CLAUDE.md"
 expect_failure 'CLAUDE.md must import AGENTS.md'
 
 make_fixture
-sed 's/yanki-shakedko-review start/yanki-shakedko-review status/' "$fixture/work/Makefile" > "$fixture/mutated"
+sed 's/shakedko-review start/shakedko-review status/' "$fixture/work/Makefile" > "$fixture/mutated"
 mv "$fixture/mutated" "$fixture/work/Makefile"
 expect_failure 'review start wrapper must remain generic and checkout-scoped'
 
