@@ -1,0 +1,5 @@
+{%- comment -%} Embeds a shared post from its xlink alone, when the entry has no body. {%- endcomment -%}
+{%- assign x_path = include.xlink | split: "?" | first | split: "#" | first | split: "/" -%}
+{%- assign x_username = x_path[3] -%}
+{%- assign x_status_id = x_path[5] -%}
+{%- include twitter-embed.html username=x_username status_id=x_status_id -%}

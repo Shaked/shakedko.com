@@ -8,13 +8,11 @@ trap 'rm -rf "$fixture_dir"' EXIT HUP INT TERM
 
 mkdir -p "$fixture_dir/_posts_en" "$fixture_dir/_posts_he" "$fixture_dir/_site/he" "$fixture_dir/assets"
 printf '%s\n' \
-  '<li class="x-post-card" data-width="550">' \
-  '  <a href="https://x.com/example/status/1"></a>' \
-  '  <a class="x-post-fallback" href="https://x.com/example/status/1" target="_blank" rel="noopener noreferrer">View the original post on X</a>' \
+  '<li class="x-post-card">' \
+  '  <a class="x-post-link" href="https://x.com/example/status/1" target="_blank" rel="noopener noreferrer">View on X</a>' \
   '</li>' > "$fixture_dir/include.html"
-printf '%s\n' \
-  '.x-post-card { width: min(100%, 550px); margin-inline: auto; }' \
-  '.x-post-card iframe { max-width: 100% !important; }' > "$fixture_dir/style.scss"
+printf '%s\n' 'blockquote.x-post { margin: 0; }' > "$fixture_dir/style.scss"
+printf '%s\n' '<script src="https://platform.twitter.com/widgets.js"></script>' > "$fixture_dir/layout.html"
 printf '%s\n' \
   '---' \
   'xlink: https://x.com/example/status/1' \
@@ -23,7 +21,7 @@ cp "$fixture_dir/include.html" "$fixture_dir/_site/index.html"
 : > "$fixture_dir/_site/he/index.html"
 
 run_validator() {
-  "$validator" "$fixture_dir/include.html" "$fixture_dir/style.scss" "$fixture_dir/_site" "$fixture_dir/_posts_en" "$fixture_dir/_posts_he"
+  "$validator" "$fixture_dir/include.html" "$fixture_dir/style.scss" "$fixture_dir/_site" "$fixture_dir/_posts_en" "$fixture_dir/_posts_he" "$fixture_dir/layout.html"
 }
 
 expect_failure() {
@@ -37,3 +35,8 @@ expect_failure() {
 run_validator
 : > "$fixture_dir/_site/index.html"
 expect_failure 'removing all generated cards must fail'
+
+cp "$fixture_dir/include.html" "$fixture_dir/_site/index.html"
+run_validator
+: > "$fixture_dir/layout.html"
+expect_failure 'dropping the X widget script must fail'

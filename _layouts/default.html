@@ -5,12 +5,17 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
-  <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+  {% comment %} Browsers keep assets for hours. The build time makes each deploy a new address. {% endcomment %}
+  <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}?v={{ site.time | date: "%s" }}">
   {% if page.lang == "he" %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} — עברית" href="{{ "/he/feed.xml" | relative_url }}">
   {% else %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
   {% endif %}
+  {% if page.markdown_url %}
+  <link rel="alternate" type="text/markdown" title="{{ page.title | escape }}" href="{{ page.markdown_url | relative_url }}">
+  {% endif %}
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ "/llms.txt" | relative_url }}">
 </head>
 <body>
   {% include header.html %}
@@ -22,22 +27,8 @@
   </main>
 
   {% include footer.html %}
+  {% if content contains "twitter-tweet" %}
   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-  <script>
-    // Force load Twitter widgets when page loads
-    window.addEventListener('load', function() {
-      if (typeof twttr !== 'undefined' && twttr.widgets) {
-        twttr.widgets.load();
-      } else {
-        // If twttr is not ready yet, wait for it
-        var checkTwitter = setInterval(function() {
-          if (typeof twttr !== 'undefined' && twttr.widgets) {
-            twttr.widgets.load();
-            clearInterval(checkTwitter);
-          }
-        }, 100);
-      }
-    });
-  </script>
+  {% endif %}
 </body>
 </html>
