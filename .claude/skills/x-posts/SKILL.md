@@ -5,9 +5,9 @@ description: Agreed way to show X posts (tweets) on the blog. Use before adding,
 
 # X posts
 
-These are Shaked's decisions. Follow them without asking again. If a request
-goes against one, do what the request says and update this file in the same
-change.
+**Bold** rules are Shaked's decisions. The rest is how to apply them. Follow
+both without asking again. If Shaked asks for something that goes against one,
+do it and update this file in the same change.
 
 - **Keep X's own live embed.** Do not replace it with a custom card,
   a screenshot or plain text.
@@ -16,9 +16,8 @@ change.
   them inside the element that X's script replaces, never beside the embed.
 - **Nobody types the text by hand.** A script fetches it from the link to
   the post. The link is all that Shaked has to give.
-- **Give a shared post a real title and description** that say what it is
-  about, in the language of the post. "Shared from X" is not a title.
-- **Load X's script only on pages that contain a post.**
+- **Do not invent a title, description, category or tag for a post.** Leave
+  existing ones as they are. If a new entry needs one, ask Shaked for it.
 
 `README.md`, under "Sharing an X post", has the steps for adding one and the
 language rules. After a change, load a page with a post in a browser. Check
