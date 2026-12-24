@@ -2,7 +2,7 @@
 set -eu
 
 root=${1:-.}
-surfaces='AGENTS.md CLAUDE.md .agents/README.md .ollama/modelfile .ollama/system-prompt.md'
+surfaces='AGENTS.md .agents/README.md .ollama/modelfile .ollama/system-prompt.md'
 
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 
@@ -13,6 +13,8 @@ for surface in $surfaces; do
   grep -Fq 'private review' "$file" && grep -Fq 'succeeds' "$file" || fail "$surface must require a successful private review."
   grep -Fq 'user explicitly approves the push' "$file" || fail "$surface must require user approval before push."
 done
+
+grep -Fxq '@AGENTS.md' "$root/CLAUDE.md" || fail 'CLAUDE.md must import AGENTS.md.'
 
 makefile="$root/Makefile"
 config="$root/_config.yml"

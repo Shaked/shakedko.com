@@ -59,4 +59,4 @@ do it and update this file in the same change.
   phone widths.
 - For a code block change, also copy a block with the button and by selecting
   it, and compare the result with the source.
-- Then follow the review and push rules in `CLAUDE.md`.
+- Then follow the review and push rules in `AGENTS.md`.
