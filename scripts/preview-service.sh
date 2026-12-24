@@ -13,11 +13,23 @@ USAGE
 }
 
 label=com.shakedko.preview
-port=${PREVIEW_PORT:-8081}
-path=${PREVIEW_PATH:-/shakedko}
 root=$(cd "$(dirname "$0")/.." && pwd)
 state=$HOME/.local/share/shakedko-preview
 plist=$HOME/Library/LaunchAgents/$label.plist
+
+setting() {
+  local saved
+  if [ -n "${!1:-}" ]; then
+    printf '%s\n' "${!1}"
+  elif [ -f "$plist" ] && saved=$(plutil -extract "EnvironmentVariables.$1" raw "$plist" 2>/dev/null); then
+    printf '%s\n' "$saved"
+  else
+    printf '%s\n' "$2"
+  fi
+}
+
+port=$(setting PREVIEW_PORT 8081)
+path=$(setting PREVIEW_PATH /shakedko)
 log=$HOME/Library/Logs/shakedko-preview.log
 domain=gui/$(id -u)
 url=http://127.0.0.1:$port$path/

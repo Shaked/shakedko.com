@@ -48,7 +48,7 @@ It serves a copy of the build, so switching branches does not change it. Run
 `scripts/preview-service.sh build` to refresh the copy from the current
 checkout. `status` shows whether it answers, and `remove` deletes it. It listens
 on this machine only. Set `PREVIEW_PORT` or `PREVIEW_PATH` during `install` to
-change the address.
+change the address. The other commands, and later installs, reuse what you set.
 
 The Caddy admin address is `127.0.0.1:2021`, so a review tool can show another
 build for a while. The next restart brings the installed copy back.
