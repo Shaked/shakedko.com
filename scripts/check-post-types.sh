@@ -111,7 +111,6 @@ printf '%s\n' "$post_type_block" | grep -q 'inset-block-start:' || fail 'post ty
 printf '%s\n' "$post_type_block" | grep -q 'inset-inline-start:' || fail 'post type marker must mirror in RTL.'
 ! printf '%s\n' "$post_type_block" | grep -Eq '(top|left|right):' || fail 'post type marker must remain RTL-safe.'
 grep -q 'padding-block-start: 52px;' "$styles" || fail 'standard cards must reserve space for the corner marker.'
-grep -q 'padding-block-start: 42px;' "$styles" || fail 'X cards must reserve space for the corner marker.'
 badge_block=$(awk '/^\.post-badge \{/,/^\}/ { print }' "$styles")
 printf '%s\n' "$badge_block" | grep -q 'inset-inline-end:' || fail 'pinned badges must coexist on the opposite logical corner.'
 detail_type_block=$(awk '/^\.post-header \.post-type \{/,/^\}/ { print }' "$styles")

@@ -17,9 +17,7 @@ layout: default
     {% endif %}
     <h1 class="post-title" itemprop="name headline">{{ page.title | escape }}</h1>
     <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {{ page.date | date: "%b %-d, %Y" }}
-      </time>
+      {% include post-date.html date=page.date lang=page.lang itemprop="datePublished" %}
       {% if page.author %}
         • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">{{ page.author }}</span></span>
       {% endif %}
@@ -28,6 +26,9 @@ layout: default
 
   <div class="post-content" itemprop="articleBody">
     {{ content }}
+    {% if page.xlink %}
+      {% unless content contains "twitter-tweet" %}{% include x-post-from-link.html xlink=page.xlink %}{% endunless %}
+    {% endif %}
   </div>
 
   {% if page.tags %}
@@ -39,3 +40,15 @@ layout: default
   {% endif %}
 
 </article>
+
+<script>
+  // Hide images that no longer load, so a dead link doesn't show a broken icon.
+  document.querySelectorAll('.post-content img').forEach(function (image) {
+    function hide() { image.hidden = true; }
+    if (image.complete && image.naturalWidth === 0) hide();
+    else image.addEventListener('error', hide);
+  });
+</script>
+{% if content contains "<pre" %}
+<script defer src="{{ "/assets/js/code-blocks.js" | relative_url }}"></script>
+{% endif %}

@@ -1,3 +1,9 @@
+PATH
+  remote: gems/jekyll-agent-markdown
+  specs:
+    jekyll-agent-markdown (0.1.0)
+      jekyll (>= 3.8, < 5.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -276,6 +282,7 @@ PLATFORMS
 
 DEPENDENCIES
   github-pages
+  jekyll-agent-markdown!
   jekyll-redirect-from
   jekyll-seo-tag
   webrick (~> 1.8)

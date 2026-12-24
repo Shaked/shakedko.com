@@ -4,7 +4,7 @@
     {% if post.xlink %}
       <li class="post-item{% if include.show_pinned_badge and post.pinned %} pinned-post{% endif %} x-post-card">
     {% else %}
-      <li class="post-item{% if include.show_pinned_badge and post.pinned %} pinned-post{% endif %}" onclick="window.location='{{ post.url | relative_url }}'">
+      <li class="post-item{% if include.show_pinned_badge and post.pinned %} pinned-post{% endif %}">
     {% endif %}
       {% if include.show_pinned_badge and post.pinned %}
         <div class="post-badge">📌 {{ include.pinned_label }}</div>
@@ -19,7 +19,7 @@
           {% endif %}
         </div>
       {% endif %}
-      <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <span class="post-meta">{% include post-date.html date=post.date lang=post.lang %}</span>
       {% unless post.xlink %}
         <h3>
           <a class="post-link" href="{{ post.url | relative_url }}">
@@ -28,12 +28,11 @@
         </h3>
       {% endunless %}
       {% if post.xlink %}
-        <div class="twitter-embed-container">
-          <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-width="550">
-            <a href="{{ post.xlink }}"></a>
-          </blockquote>
-          <a class="x-post-fallback" href="{{ post.xlink }}" target="_blank" rel="noopener noreferrer">{{ include.x_fallback_label | escape }}</a>
-        </div>
+        {% if post.content contains "twitter-tweet" %}
+          {{ post.content }}
+        {% else %}
+          {% include x-post-from-link.html xlink=post.xlink %}
+        {% endif %}
       {% elsif post.summary %}
         <p class="post-excerpt">{{ post.summary | markdownify | strip_html }}</p>
       {% endif %}

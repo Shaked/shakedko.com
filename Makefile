@@ -1,4 +1,4 @@
-.PHONY: help serve build clean open stop logs shell down check-content check-feeds check-review review review-stop review-status
+.PHONY: help serve build clean open stop logs shell down check-content check-feeds check-agents check-code-blocks check-review review review-stop review-status
 
 # Default target
 help:
@@ -13,6 +13,8 @@ help:
 	@echo "  make shell      - Open a shell in the container"
 	@echo "  make check-content - Validate X-post language routing"
 	@echo "  make check-feeds - Validate language-specific Atom feeds"
+	@echo "  make check-agents - Validate llms.txt and Markdown copies of posts"
+	@echo "  make check-code-blocks - Validate code block direction and controls in _site"
 	@echo "  make check-review - Validate public review-workflow boundaries"
 	@echo "  make review     - Build and start the installed private review helper"
 
@@ -43,6 +45,12 @@ check-content:
 check-feeds:
 	scripts/check-language-feeds.sh
 	scripts/test-check-language-feeds.sh
+
+check-agents:
+	scripts/check-agent-content.sh
+
+check-code-blocks:
+	scripts/check-code-blocks.sh
 
 check-review:
 	scripts/check-review-workflow.sh

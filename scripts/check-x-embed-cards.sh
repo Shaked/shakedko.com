@@ -6,8 +6,7 @@ css_file=${2:-assets/css/style.scss}
 site_dir=${3:-_site}
 english_dir=${4:-_posts_en}
 hebrew_dir=${5:-_posts_he}
-english_label='View the original post on X'
-hebrew_label='לצפייה בפוסט המקורי ב-X'
+layout_file=${6:-_layouts/default.html}
 
 fail() {
   printf '%s\n' "$1" >&2
@@ -15,9 +14,7 @@ fail() {
 }
 
 grep -q 'x-post-card' "$include_file"
-grep -q 'data-width="550"' "$include_file"
-grep -q 'class="x-post-fallback"' "$include_file"
-grep -q 'target="_blank" rel="noopener noreferrer"' "$include_file"
+grep -q 'platform\.twitter\.com/widgets\.js' "$layout_file" || fail 'The X widget script is missing.'
 awk '
   /^[[:space:]]*<li[[:space:]]/ {
     in_tag = 1
@@ -56,16 +53,13 @@ awk '
   }
 ' "$include_file" || fail 'X card source validation failed.'
 
-grep -q 'width: min(100%, 550px);' "$css_file"
-grep -q 'margin-inline: auto;' "$css_file"
-grep -q 'max-width: 100% !important;' "$css_file"
+grep -q 'blockquote\.x-post' "$css_file"
 
 check_page() {
   page=$1
-  expected_label=$2
-  expected_cards=$3
+  expected_cards=$2
 
-  awk -v page="$page" -v expected_label="$expected_label" -v expected_cards="$expected_cards" '
+  awk -v page="$page" -v expected_cards="$expected_cards" '
     BEGIN { cards = 0 }
     /<li[^>]*x-post-card/ {
       if (in_card) {
@@ -74,7 +68,7 @@ check_page() {
       }
       in_card = 1
       cards++
-      fallbacks = 0
+      links = 0
     }
 
     in_card && /onclick=/ {
@@ -82,17 +76,17 @@ check_page() {
       failed = 1
     }
 
-    in_card && /class="x-post-fallback"/ {
-      fallbacks++
-      if ($0 !~ /href="[^"]+"/ || $0 !~ /target="_blank"/ || $0 !~ /rel="noopener noreferrer"/ || index($0, expected_label) == 0) {
-        print page ": X fallback is missing required link semantics or localized text" > "/dev/stderr"
+    in_card && /class="x-post-link"/ {
+      links++
+      if ($0 !~ /href="[^"]+"/ || $0 !~ /target="_blank"/ || $0 !~ /rel="noopener noreferrer"/) {
+        print page ": X link is missing required link semantics" > "/dev/stderr"
         failed = 1
       }
     }
 
     in_card && /<\/li>/ {
-      if (fallbacks != 1) {
-        print page ": each X card needs exactly one fallback link" > "/dev/stderr"
+      if (links != 1) {
+        print page ": each X card needs exactly one link to X" > "/dev/stderr"
         failed = 1
       }
       in_card = 0
@@ -147,14 +141,15 @@ require_generated_xlinks() {
   xlinks_file=$2
 
   while IFS= read -r xlink; do
-    matches=$(grep -F "href=\"$xlink\"" "$page" | wc -l | tr -d '[:space:]')
-    [ "$matches" -eq 2 ] || fail "$page: expected one generated X card and fallback for $xlink."
+    status=$(printf '%s' "$xlink" | sed 's/[?#].*$//; s/^.*\/status\///')
+    matches=$(grep -E "href=\"[^\"]*/status/$status\"" "$page" | wc -l | tr -d '[:space:]')
+    [ "$matches" -eq 1 ] || fail "$page: expected one link to X for $xlink."
   done < "$xlinks_file"
 }
 
 english_cards=$(count_cards "$english_xlinks")
 hebrew_cards=$(count_cards "$hebrew_xlinks")
-check_page "$site_dir/index.html" "$english_label" "$english_cards"
-check_page "$site_dir/he/index.html" "$hebrew_label" "$hebrew_cards"
+check_page "$site_dir/index.html" "$english_cards"
+check_page "$site_dir/he/index.html" "$hebrew_cards"
 require_generated_xlinks "$site_dir/index.html" "$english_xlinks"
 require_generated_xlinks "$site_dir/he/index.html" "$hebrew_xlinks"
