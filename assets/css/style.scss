@@ -10,7 +10,7 @@
   --color-surface-subtle: #f6f2fa;
   --color-text: #2d2438;
   --color-text-muted: #655c70;
-  --color-text-subtle: #7b7187;
+  --color-text-subtle: #6f657b;
   --color-purple: #5b21b6;
   --color-purple-hover: #4c1d95;
   --color-purple-active: #3b0764;
@@ -52,6 +52,11 @@ a:hover {
 }
 
 a:active {
+  color: var(--color-purple-active);
+}
+
+::selection {
+  background-color: var(--color-border-strong);
   color: var(--color-purple-active);
 }
 
@@ -132,12 +137,19 @@ summary:focus-visible {
   margin: 0;
   padding: 0;
   border: none;
+  letter-spacing: normal;
   line-height: 1.4;
+}
+
+/* The quote is always English, so its punctuation must stay left-to-right. */
+[dir="rtl"] .site-quote {
+  direction: ltr;
+  text-align: right;
 }
 
 .quote-author {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-subtle);
   margin-block-start: 2px;
   font-style: normal;
@@ -163,6 +175,11 @@ summary:focus-visible {
   border-radius: var(--radius-sm);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Minima adds a physical right margin that makes the gaps uneven. */
+.site-nav .page-link:not(:last-child) {
+  margin-inline: 0;
 }
 
 .site-nav .social-link {
@@ -235,16 +252,15 @@ summary:focus-visible {
 }
 
 .post-item {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
   padding: var(--space-5);
   padding-block-start: 52px;
   background-color: var(--color-surface);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   box-shadow: var(--shadow-sm);
   position: relative;
-  cursor: pointer;
 }
 
 .post-item:hover {
@@ -253,38 +269,57 @@ summary:focus-visible {
   border-color: var(--color-border-strong);
 }
 
-.post-item a {
-  pointer-events: none;
+.post-item h3 {
+  margin-block: 2px 0;
+  line-height: 1.3;
 }
 
-.post-item .post-link {
-  pointer-events: auto;
-  cursor: pointer;
+/* Stretch the title link over the card, so the whole card is a real link that
+   can be opened in a new tab. */
+.post-item .post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
 }
 
-.post-item.x-post-card {
-  cursor: default;
+.post-item .post-link:focus-visible {
+  outline: none;
+}
+
+.post-item .post-link:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.post-item:hover .post-link {
+  color: var(--color-purple);
 }
 
 .post-item.x-post-card:hover {
   transform: none;
 }
 
-.post-item.x-post-card a {
-  pointer-events: auto;
-}
-
 .post-item.pinned-post {
   background: linear-gradient(to right, var(--color-surface) 0%, var(--color-purple-soft) 100%);
-  border-left: 4px solid var(--color-purple);
   border-color: var(--color-border-strong);
+  border-inline-start: 4px solid var(--color-purple);
+  padding-inline-start: 22px;
+}
+
+.post-item.pinned-post .post-type {
+  inset-inline-start: 22px;
+}
+
+[dir="rtl"] .post-item.pinned-post {
+  background: linear-gradient(to left, var(--color-surface) 0%, var(--color-purple-soft) 100%);
 }
 
 .post-item .post-type {
   display: inline-flex;
   position: absolute;
-  inset-block-start: var(--space-3);
-  inset-inline-start: var(--space-3);
+  inset-block-start: 20px;
+  inset-inline-start: var(--space-5);
   align-items: center;
   gap: 6px;
   color: var(--color-purple-active);
@@ -331,8 +366,8 @@ summary:focus-visible {
 .post-excerpt {
   color: var(--color-text-muted);
   font-size: 15px;
-  line-height: 1.6;
-  margin-top: var(--space-2);
+  line-height: 1.65;
+  margin-block: var(--space-2) 0;
 }
 
 .post-meta {
@@ -342,8 +377,10 @@ summary:focus-visible {
 
 .post-link {
   display: inline-block;
-  font-size: 24px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
   text-decoration: none;
+  text-wrap: balance;
   color: var(--color-text);
   font-weight: 600;
   transition: color 0.2s ease;
@@ -364,15 +401,60 @@ summary:focus-visible {
 }
 
 .post-title {
-  font-size: 42px;
-  letter-spacing: -1px;
-  line-height: 1;
+  font-size: clamp(30px, 6vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
   margin-bottom: var(--space-2);
 }
 
 .post-content {
   margin-top: var(--space-6);
   margin-bottom: var(--space-6);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.post-content p,
+.post-content ul,
+.post-content ol {
+  margin-bottom: var(--space-4);
+}
+
+.post-content li + li {
+  margin-block-start: var(--space-1);
+}
+
+.post-content ul,
+.post-content ol {
+  margin-inline: var(--space-6) 0;
+}
+
+.post-content p a,
+.post-content li a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.post-content p a:hover,
+.post-content li a:hover {
+  text-decoration-color: currentColor;
+}
+
+.post-content img[hidden] {
+  display: none;
+}
+
+.post-content img:not([hidden]) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: var(--space-2);
+  border-radius: var(--radius-md);
 }
 
 .post-content h1,
@@ -382,16 +464,25 @@ summary:focus-visible {
   color: var(--color-text);
 }
 
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
 .post-content h2 {
-  font-size: 32px;
+  font-size: clamp(24px, 5vw, 28px);
   margin-top: var(--space-8);
   margin-bottom: var(--space-4);
 }
 
 .post-content h3 {
-  font-size: 26px;
+  font-size: clamp(20px, 4.5vw, 22px);
   margin-top: var(--space-6);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .post-content code {
@@ -418,10 +509,14 @@ summary:focus-visible {
 }
 
 .post-content blockquote {
-  border-left: 4px solid var(--color-purple);
-  padding-left: 15px;
+  border-left: 0;
+  border-inline-start: 4px solid var(--color-purple);
+  padding-left: 0;
+  padding-inline-start: var(--space-3);
   color: var(--color-text-muted);
+  font-size: inherit;
   font-style: italic;
+  letter-spacing: normal;
   margin: 20px 0;
 }
 
@@ -447,8 +542,8 @@ summary:focus-visible {
 
 .site-footer {
   border-top: 1px solid var(--color-border);
-  padding: 10px 0;
-  margin-top: 50px;
+  padding: var(--space-4) 0;
+  margin-top: var(--space-8);
   background-color: var(--color-surface-subtle);
 }
 
@@ -458,10 +553,11 @@ summary:focus-visible {
 }
 
 .social-links {
-  margin-top: 5px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2) var(--space-5);
+  font-size: 15px;
 }
 
 .social-links a {
@@ -505,7 +601,7 @@ summary:focus-visible {
   .site-nav {
     position: absolute;
     z-index: 3;
-    top: 9px;
+    top: -1px;
     inset-inline-end: 15px;
     inset-inline-start: auto;
     background-color: transparent;
@@ -752,4 +848,12 @@ blockquote.x-post {
   color: var(--color-text-muted);
   font-style: italic;
   padding: 40px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-item,
+  .post-item:hover {
+    transform: none;
+    transition: none;
+  }
 }

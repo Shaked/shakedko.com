@@ -14,7 +14,7 @@ Parameters: username, status_id. Run scripts/x-posts.rb sync after adding one.
 <blockquote class="twitter-tweet x-post" cite="{{ tweet_url }}" data-dnt="true" data-theme="light" data-width="550" data-conversation="none" data-lang="{{ page.lang | default: "en" }}">
 <div class="x-post-author"><a href="https://x.com/{{ tweet.handle }}" rel="noopener noreferrer"><strong>{{ tweet_author | escape }}</strong> <bdi class="x-post-handle">@{{ tweet.handle }}</bdi></a></div>
 <div class="x-post-text" lang="{{ tweet.lang }}" dir="{% if tweet.lang == "he" or tweet.lang == "ar" %}rtl{% else %}ltr{% endif %}">{{ tweet.html }}</div>
-<div class="x-post-footer"><time datetime="{{ tweet.date }}">{{ tweet.date | date: "%b %-d, %Y" }}</time>{% for link in tweet.links %}<a href="{{ link | escape }}" rel="noopener noreferrer">{{ link | remove: "https://" | escape }}</a>{% endfor %}<a class="x-post-link" href="{{ tweet_url }}" target="_blank" rel="noopener noreferrer">{{ label_view }}</a></div>
+<div class="x-post-footer">{% include post-date.html date=tweet.date lang=page.lang %}{% for link in tweet.links %}<a href="{{ link | escape }}" rel="noopener noreferrer">{{ link | remove: "https://" | escape }}</a>{% endfor %}<a class="x-post-link" href="{{ tweet_url }}" target="_blank" rel="noopener noreferrer">{{ label_view }}</a></div>
 </blockquote>
 {%- else -%}
 <blockquote class="twitter-tweet x-post" data-dnt="true" data-theme="light" data-width="550" data-conversation="none" data-lang="{{ page.lang | default: "en" }}"><a class="x-post-link" href="{{ tweet_url }}" target="_blank" rel="noopener noreferrer">{{ label_view }}</a></blockquote>
