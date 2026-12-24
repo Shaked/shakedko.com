@@ -32,7 +32,7 @@ for surface in AGENTS.md CLAUDE.md .agents/README.md .ollama/modelfile .ollama/s
 done
 
 make_fixture
-sed 's/yanki-shakedko-review start/yanki-shakedko-review status/' "$fixture/work/Makefile" > "$fixture/mutated"
+sed 's/shakedko-review start/shakedko-review status/' "$fixture/work/Makefile" > "$fixture/mutated"
 mv "$fixture/mutated" "$fixture/work/Makefile"
 expect_failure 'review start wrapper must remain generic and checkout-scoped'
 
