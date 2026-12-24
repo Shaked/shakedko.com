@@ -24,12 +24,16 @@ expect_failure() {
 
 "$validator" "$root"
 
-for surface in AGENTS.md CLAUDE.md .agents/README.md .ollama/modelfile .ollama/system-prompt.md; do
+for surface in AGENTS.md .agents/README.md .ollama/modelfile .ollama/system-prompt.md; do
   make_fixture
   sed 's/user explicitly approves the push/user decides/' "$fixture/work/$surface" > "$fixture/mutated"
   mv "$fixture/mutated" "$fixture/work/$surface"
   expect_failure "$surface must retain approval-before-push guidance"
 done
+
+make_fixture
+printf 'Read AGENTS.md\n' > "$fixture/work/CLAUDE.md"
+expect_failure 'CLAUDE.md must import AGENTS.md'
 
 make_fixture
 sed 's/yanki-shakedko-review start/yanki-shakedko-review status/' "$fixture/work/Makefile" > "$fixture/mutated"
