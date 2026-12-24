@@ -49,3 +49,6 @@ layout: default
     else image.addEventListener('error', hide);
   });
 </script>
+{% if content contains "<pre" %}
+<script defer src="{{ "/assets/js/code-blocks.js" | relative_url }}"></script>
+{% endif %}

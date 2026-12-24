@@ -18,6 +18,12 @@
   --color-border: #ddd6e8;
   --color-border-strong: #c4b5fd;
   --color-focus: #7c3aed;
+  --code-keyword: #6d28d9;
+  --code-string: #0f6b4f;
+  --code-constant: #a8400b;
+  --code-name: #1d4fb8;
+  --code-comment: #6f667b;
+  --code-muted: #5c5367;
   --shadow-sm: 0 1px 3px rgba(45, 36, 56, 0.08);
   --shadow-md: 0 4px 12px rgba(45, 36, 56, 0.12);
   --space-1: 5px;
@@ -485,27 +491,261 @@ summary:focus-visible {
   margin-bottom: var(--space-2);
 }
 
+/* Code is always left to right, whatever the direction of the page around it. */
+.post-content code,
+.post-content pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: "Monaco", "Menlo", "Consolas", monospace;
+  font-size: 14px;
+}
+
 .post-content code {
   background-color: var(--color-surface-subtle);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: 2px 5px;
-  font-family: "Monaco", "Menlo", "Consolas", monospace;
-  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .post-content pre {
+  margin: 0;
   background-color: var(--color-surface-subtle);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 15px;
-  overflow-x: auto;
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  color: var(--color-text);
+  text-align: left;
+  line-height: 1.7;
+  /* Long lines wrap, so reading never needs sideways scrolling. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
 }
 
 .post-content pre code {
   background-color: transparent;
   border: none;
   padding: 0;
+}
+
+.post-content div.highlighter-rouge {
+  margin-block: var(--space-4);
+}
+
+.post-content .highlighter-rouge .highlight {
+  margin: 0;
+  background-color: transparent;
+}
+
+.post-content .highlighter-rouge pre.highlight {
+  background-color: var(--color-surface-subtle);
+}
+
+/* Syntax colors, each at least 4.5:1 on the code background */
+.post-content .highlight {
+  .c, .c1, .cm, .cs, .cp { color: var(--code-comment); font-style: italic; font-weight: 400; }
+  .k, .kd, .kr, .kn, .kp, .ow { color: var(--code-keyword); font-weight: 600; }
+  .kc, .no, .m, .mi, .mf, .mh, .mo, .il { color: var(--code-constant); font-weight: 400; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss, .dl { color: var(--code-string); }
+  .nl, .na, .nt, .nb, .nf, .nc, .kt, .nv { color: var(--code-name); font-weight: 400; }
+  .o, .p, .pi, .go { color: var(--code-muted); font-weight: 400; }
+  .gp { color: var(--code-keyword); font-weight: 600; }
+  .err { color: inherit; background-color: transparent; }
+}
+
+/* Lines are split by assets/js/code-blocks.js. The numbers are generated
+   content, so selecting or copying code never includes them. */
+.code-line {
+  --hang: calc(var(--indent, 0ch) + 2ch);
+  display: block;
+  position: relative;
+  /* Wrapped lines continue slightly inside their own indentation. */
+  padding-left: calc(var(--gutter, 0px) + var(--hang));
+  text-indent: calc(-1 * var(--hang));
+}
+
+.has-line-numbers {
+  --gutter: calc(var(--digits) + 2ch);
+  display: block;
+  counter-reset: code-line;
+}
+
+.has-line-numbers .code-line::before {
+  counter-increment: code-line;
+  content: counter(code-line);
+  content: counter(code-line) / "";
+  position: absolute;
+  left: 0;
+  inline-size: var(--digits);
+  color: var(--code-comment);
+  text-align: right;
+  text-indent: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Frame, toolbar and "show all" control added by assets/js/code-blocks.js */
+.post-content .code-block {
+  direction: ltr;
+  margin-block: var(--space-4);
+  overflow: hidden;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.code-block div.highlighter-rouge {
+  margin-block: 0;
+}
+
+.code-block pre {
+  border: 0;
+  border-radius: 0;
+}
+
+.code-block-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-3) var(--space-1);
+  background-color: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.code-block-language {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.code-block-bar button,
+.code-block-toggle {
+  min-block-size: 36px;
+  padding: var(--space-1) var(--space-2);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-purple);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.code-block-bar button:hover,
+.code-block-toggle:hover {
+  background-color: var(--color-purple-soft);
+  color: var(--color-purple-hover);
+}
+
+.code-block-bar button:focus-visible,
+.code-block-toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.code-block .code-block-toggle {
+  display: block;
+  inline-size: 100%;
+  background-color: var(--color-surface);
+  border-block-start: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+.code-block.is-collapsed pre {
+  max-block-size: 420px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent);
+}
+
+.code-block-actions {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.code-block-bar button[aria-pressed="true"] {
+  background-color: var(--color-purple-soft);
+}
+
+/* Full-screen view, for reading long or wide code, mostly on phones */
+.code-viewer {
+  direction: ltr;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-surface-subtle);
+}
+
+.code-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+html:has(.code-viewer[open]) {
+  overflow: hidden;
+}
+
+.code-viewer .code-block-bar {
+  padding-block: env(safe-area-inset-top) 0;
+}
+
+.code-viewer-body {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+.code-viewer div.highlighter-rouge {
+  margin-block: 0;
+}
+
+.code-viewer pre {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}
+
+.code-viewer.is-unwrapped pre {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  box-sizing: border-box;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 600px) {
+  .code-viewer.is-unwrapped code {
+    font-size: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .code-block-bar button,
+  .code-block-toggle {
+    min-block-size: 44px;
+  }
+}
+
+@media print {
+  .code-block-bar button,
+  .code-block-toggle {
+    display: none;
+  }
+
+  .code-block.is-collapsed pre {
+    max-block-size: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 .post-content blockquote {
