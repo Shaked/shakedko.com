@@ -69,6 +69,22 @@ without fragments (for example, no trailing `#`). Run
 `scripts/check-x-post-language.sh` before committing; it rejects duplicate
 normalized X URLs and collection/language mismatches.
 
+## Content for LLMs and agents
+
+The build publishes these next to the HTML pages, so new posts need no extra
+steps:
+
+- `/llms.txt` lists every post with its summary. Its introduction is the
+  `description` in `_config.yml`.
+- `/llms-full.txt` holds the full text of all posts.
+- Every post has a Markdown copy at its own address with `.md` in place of the
+  trailing slash, such as `/2018/01/22/discipline.md`.
+- `/robots.txt` and `/sitemap.xml` help crawlers find everything.
+
+The local gem in `gems/jekyll-agent-markdown` writes the Markdown copies.
+GitHub Pages ignores `_plugins`, so the code has to be a gem. Run
+`make check-agents` after a build to validate the output.
+
 ## Redirecting Old URLs
 
 If you're migrating content from an old blog and want to preserve old URLs, you can use the `redirect_from` feature:

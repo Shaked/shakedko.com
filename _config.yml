@@ -25,6 +25,7 @@ theme: minima
 plugins:
   - jekyll-seo-tag
   - jekyll-redirect-from
+  - jekyll-sitemap
 
 # Local runtime support is not part of the published site.
 exclude:
@@ -34,6 +35,14 @@ exclude:
   - .ollama
   - Makefile
   - scripts
+  - gems
+  - Gemfile
+  - Gemfile.lock
+  - Dockerfile
+  - docker-compose.yml
+  - README.md
+  - HEBREW_SETUP.md
+  - vendor
 
 # Pagination
 paginate: 5
@@ -66,3 +75,7 @@ defaults:
       author: "Shaked Klein Orbach"
       lang: "he"
       post_type: "thoughts"
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
