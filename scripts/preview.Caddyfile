@@ -1,0 +1,26 @@
+{
+	admin 127.0.0.1:2021
+	persist_config off
+}
+
+http://:{$PREVIEW_PORT} {
+	bind 127.0.0.1 ::1
+
+	redir {$PREVIEW_PATH} {$PREVIEW_PATH}/ 301
+
+	handle_path {$PREVIEW_PATH}/* {
+		root * {$PREVIEW_SITE}
+		encode gzip
+		file_server
+	}
+
+	handle {
+		redir * {$PREVIEW_PATH}/ 302
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+}
