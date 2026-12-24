@@ -35,8 +35,7 @@ do it and update this file in the same change.
 - **Code has line numbers that are never selected or copied.** One-line blocks
   do not need them.
 - **Code is coloured and easy to read.** Use colours that suit the purple
-  palette. A block needs a language to be coloured. Setting one must not
-  change the code itself.
+  palette. Do this in the styles and scripts, never by editing a post.
 - **Long or wide code reads well on a phone.** Readers can expand it or open
   it in full screen.
 
@@ -44,8 +43,15 @@ do it and update this file in the same change.
 
 - **No broken images.** Store new images in `assets/images/` instead of linking to
   another site's copy, which can disappear.
+- The page hides an image that fails to load. Leave the image in the post, and
+  report it.
 - An image that fails in a sandbox may only be blocked there. Check it from an
-  open network before you remove or replace it.
+  open network before you call it broken.
+
+## Browser caches
+
+- Browsers keep styles and scripts for hours. Link them with the `?v=` build
+  time, as `_layouts/default.html` does, so that a deploy shows at once.
 
 ## Before you call it done
 
