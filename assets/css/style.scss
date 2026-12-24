@@ -263,11 +263,6 @@ summary:focus-visible {
 }
 
 .post-item.x-post-card {
-  box-sizing: border-box;
-  width: min(100%, 550px);
-  margin-inline: auto;
-  padding: var(--space-3);
-  padding-block-start: 42px;
   cursor: default;
 }
 
@@ -627,28 +622,74 @@ summary:focus-visible {
   }
 }
 
-/* Official X embed and its no-widget fallback */
-.twitter-embed-container {
-  display: grid;
-  justify-items: center;
-  width: 100%;
-  direction: ltr;
-}
-
+/* X posts. X's script swaps the blockquote for its own embed; these styles
+   cover the saved copy that shows before that. */
 .twitter-tweet {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto !important;
+  margin: var(--space-6) auto !important;
 }
 
-.twitter-embed-container > iframe {
-  max-width: 100% !important;
+.x-post-card .twitter-tweet {
+  margin-block: var(--space-2) 0 !important;
 }
 
-.x-post-fallback {
-  margin-top: var(--space-2);
+blockquote.x-post {
+  box-sizing: border-box;
+  max-width: 550px;
+  margin: var(--space-6) auto;
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 17px;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.x-post-author {
+  font-size: 15px;
+}
+
+.x-post-author a,
+.x-post-author a:visited {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.x-post-author a:hover {
+  color: var(--color-purple-hover);
+}
+
+.x-post-handle {
+  color: var(--color-text-muted);
+}
+
+.x-post-text {
+  margin: var(--space-3) 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.x-post-text p {
+  margin: 0 0 var(--space-3);
+}
+
+.x-post-text p:last-child {
+  margin-bottom: 0;
+}
+
+.x-post-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
   font-size: 14px;
-  text-align: center;
+}
+
+.x-post-footer .x-post-link {
+  margin-inline-start: auto;
 }
 
 /* Instagram embed styles */

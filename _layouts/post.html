@@ -28,6 +28,9 @@ layout: default
 
   <div class="post-content" itemprop="articleBody">
     {{ content }}
+    {% if page.xlink %}
+      {% unless content contains "twitter-tweet" %}{% include x-post-from-link.html xlink=page.xlink %}{% endunless %}
+    {% endif %}
   </div>
 
   {% if page.tags %}

@@ -1,4 +1,21 @@
-<blockquote class="twitter-tweet" data-dnt="true">
-  <a href="https://twitter.com/{{ include.username }}/status/{{ include.status_id }}"></a>
+{%- comment -%}
+Shows X's own embed. Until its script loads, and for search engines, feeds and
+readers without JavaScript, the same post shows from _data/tweets.yml.
+The link to the post must stay last: X's script reads the post ID from it.
+Parameters: username, status_id. Run scripts/x-posts.rb sync after adding one.
+{%- endcomment -%}
+{%- assign tweet = site.data.tweets[include.status_id] -%}
+{%- assign tweet_url = "https://x.com/" | append: include.username | append: "/status/" | append: include.status_id -%}
+{%- assign own_handle = site.x_handle | remove: "@" -%}
+{%- assign tweet_author = tweet.author -%}
+{%- if tweet.handle == own_handle -%}{%- assign tweet_author = site.title -%}{%- endif -%}
+{%- if page.lang == "he" -%}{%- assign label_view = "לצפייה בפוסט המקורי ב-X" -%}{%- else -%}{%- assign label_view = "View the original post on X" -%}{%- endif -%}
+{%- if tweet.html -%}
+<blockquote class="twitter-tweet x-post" cite="{{ tweet_url }}" data-dnt="true" data-theme="light" data-width="550" data-conversation="none" data-lang="{{ page.lang | default: "en" }}">
+<div class="x-post-author"><a href="https://x.com/{{ tweet.handle }}" rel="noopener noreferrer"><strong>{{ tweet_author | escape }}</strong> <bdi class="x-post-handle">@{{ tweet.handle }}</bdi></a></div>
+<div class="x-post-text" lang="{{ tweet.lang }}" dir="{% if tweet.lang == "he" or tweet.lang == "ar" %}rtl{% else %}ltr{% endif %}">{{ tweet.html }}</div>
+<div class="x-post-footer"><time datetime="{{ tweet.date }}">{{ tweet.date | date: "%b %-d, %Y" }}</time>{% for link in tweet.links %}<a href="{{ link | escape }}" rel="noopener noreferrer">{{ link | remove: "https://" | escape }}</a>{% endfor %}<a class="x-post-link" href="{{ tweet_url }}" target="_blank" rel="noopener noreferrer">{{ label_view }}</a></div>
 </blockquote>
-
+{%- else -%}
+<blockquote class="twitter-tweet x-post" data-dnt="true" data-theme="light" data-width="550" data-conversation="none" data-lang="{{ page.lang | default: "en" }}"><a class="x-post-link" href="{{ tweet_url }}" target="_blank" rel="noopener noreferrer">{{ label_view }}</a></blockquote>
+{%- endif -%}

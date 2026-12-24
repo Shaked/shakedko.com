@@ -52,6 +52,10 @@ To run locally:
 
 ### Sharing an X post
 
+The site shows X's own embed. The deploy workflow also saves the post's text to
+`_data/tweets.yml` and puts it inside the embed's markup, where X's script
+replaces it. Nothing has to be copied by hand.
+
 X-post entries are language-specific. Create the document in exactly one
 collection and include the original URL in `xlink`:
 

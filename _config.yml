@@ -9,6 +9,16 @@ linkedin_profile: "https://il.linkedin.com/in/shakedklein"
 github_profile: "https://github.com/shaked"
 github_handle: "@Shaked"
 
+# Ties the name to its profiles in the home page's structured data
+twitter:
+  username: shakedko
+social:
+  name: Shaked Klein Orbach
+  links:
+    - https://x.com/shakedko
+    - https://github.com/shaked
+    - https://il.linkedin.com/in/shakedklein
+
 # Build settings
 markdown: kramdown
 theme: minima

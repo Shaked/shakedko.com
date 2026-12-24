@@ -1,0 +1,115 @@
+# Saved X posts, keyed by status ID. Written by scripts/x-posts.rb.
+---
+'1987138427695804731':
+  author: "Shaked Klein Orbach \U0001F1EE\U0001F1F1"
+  handle: shakedko
+  date: '2025-11-08T12:41:35Z'
+  lang: he
+  text: |-
+    בעולם התוכנה יש קונספט שנקרא MVC, שזה:
+    Model, View, Controller
+    המודל אחראי על המידע ↙️
+    הקונטרולר עוסק בלוגיקה ↙️
+    הויוו אחראי על הממשק.
+
+    את אותו עקרון אפשר להפעיל על ג׳מיני/ג׳פטה. למי שלא מכיר, לג׳מיני יש את הג׳מז (Gems) ולג׳פטה יש את ג׳יפיטיז (GPTs), שהם מכפילי כוח משמעותיים
+  html: "<p>בעולם התוכנה יש קונספט שנקרא MVC, שזה:<br>Model, View, Controller<br>המודל אחראי על המידע ↙️<br>הקונטרולר עוסק בלוגיקה ↙️<br>הויוו אחראי על הממשק.</p><p>את אותו עקרון אפשר להפעיל על ג׳מיני/ג׳פטה. למי שלא מכיר, לג׳מיני יש את הג׳מז (Gems) ולג׳פטה יש את ג׳יפיטיז (GPTs), שהם מכפילי כוח משמעותיים</p>"
+  thread: true
+  has_media: true
+  links:
+  - https://t.co/9aatfGEKYG
+'1959890100285812805':
+  author: "Shaked Klein Orbach \U0001F1EE\U0001F1F1"
+  handle: shakedko
+  date: '2025-08-25T08:06:27Z'
+  lang: he
+  text: |-
+    אמלק: עולם ה AI (איאי) מביא איתו בעיות אבטחה פשוטות לניצול ומורכבות לתיקון. בשנה האחרונה התפרסמו עשרות מחקרים וסיפורים על איך לעקוף את ההגנות והנה עוד שניים חדשים: השתלטות דרך תמונה והשתלטות דרך תגובה באתר צד שלישי.
+
+    איך זה יכול להיות רלוונטי ישירות אלינו? מה כבר יכול לקרות?
+  html: "<p>אמלק: עולם ה AI (איאי) מביא איתו בעיות אבטחה פשוטות לניצול ומורכבות לתיקון. בשנה האחרונה התפרסמו עשרות מחקרים וסיפורים על איך לעקוף את ההגנות והנה עוד שניים חדשים: השתלטות דרך תמונה והשתלטות דרך תגובה באתר צד שלישי.</p><p>איך זה יכול להיות רלוונטי ישירות אלינו? מה כבר יכול לקרות?</p>"
+  thread: true
+  has_media: true
+'1061270279920459776':
+  author: Noam R
+  handle: noamr
+  date: '2018-11-10T14:52:06Z'
+  lang: he
+  text: מה שכן, לתכנן פיילואד של XSS זה כמו לפתור תשבץ הגיון. ה-WAF לא מרשה נקודה פסיק למשל אז מנסים סוגריים, ואז דוחפים קומנטים, ואת הכל מעבירים באנקודר, זה ממש כיף. @barzik - אולי נתכנן סדנה כזו, יש לי כמה רעיונות מרושעים במיוחד
+  html: <p>מה שכן, לתכנן פיילואד של XSS זה כמו לפתור תשבץ הגיון. ה-WAF לא מרשה נקודה פסיק למשל אז מנסים סוגריים, ואז דוחפים קומנטים, ואת הכל מעבירים באנקודר, זה ממש כיף. <a href="https://x.com/barzik" rel="noopener noreferrer">@barzik</a> - אולי נתכנן סדנה כזו, יש לי כמה רעיונות מרושעים במיוחד</p>
+'1056900269370470400':
+  unavailable: true
+'1055463394743066624':
+  author: Noam R
+  handle: noamr
+  date: '2018-10-25T14:17:37Z'
+  lang: he
+  text: גלעד ארדן קורא לעזרה. מי בפיד יוכל לייעץ ולעזור לו לבחור את הזן שיעשה לו נעים?
+  html: "<p>גלעד ארדן קורא לעזרה. מי בפיד יוכל לייעץ ולעזור לו לבחור את הזן שיעשה לו נעים?</p>"
+  has_media: true
+'1051812735871320064':
+  author: Ran Bar-Zik
+  handle: barzik
+  date: '2018-10-15T12:31:12Z'
+  lang: he
+  text: |-
+    קראו היטב את מה שכתוב שם. הפרצה הזו, שהיא פירצה ותיקה שדיברתי עליה בכנס #reversim האחרון היתה יכולה לשמש כל תוקף להוריד את התשתית של מד״א. לא האתר. *התשתית*.
+    תחשבו שזה קורה באמצע מבצע צבאי או מלחמה.
+    אמרתי כבר בעבר, חמישה מומחי אבטחה יכולים להוריד את המדינה הזו על הברכיים. #סייבר
+  html: <p>קראו היטב את מה שכתוב שם. הפרצה הזו, שהיא פירצה ותיקה שדיברתי עליה בכנס <a href="https://x.com/hashtag/reversim" rel="noopener noreferrer">#reversim</a> האחרון היתה יכולה לשמש כל תוקף להוריד את התשתית של מד״א. לא האתר. *התשתית*.<br>תחשבו שזה קורה באמצע מבצע צבאי או מלחמה.<br>אמרתי כבר בעבר, חמישה מומחי אבטחה יכולים להוריד את המדינה הזו על הברכיים. <a href="https://x.com/hashtag/%D7%A1%D7%99%D7%99%D7%91%D7%A8" rel="noopener noreferrer">#סייבר</a></p>
+  links:
+  - https://t.co/66eITcuTxQ
+'1005323121203798016':
+  author: Noam R
+  handle: noamr
+  date: '2018-06-09T05:38:04Z'
+  lang: he
+  text: 'המצאי עד כה: מעל 145,000 כרטיסי אשראי, מאות אלפי פרטי משתמשים כולל תעודות זהות. איטי כמו תחת, אבל אלוהים אדירות מה שיש שם'
+  html: "<p>המצאי עד כה: מעל 145,000 כרטיסי אשראי, מאות אלפי פרטי משתמשים כולל תעודות זהות. איטי כמו תחת, אבל אלוהים אדירות מה שיש שם</p>"
+'949177008986013696':
+  author: Naval
+  handle: naval
+  date: '2018-01-05T07:13:28Z'
+  lang: en
+  text: You’re never going to get rich renting out your time.
+  html: "<p>You’re never going to get rich renting out your time.</p>"
+'947902627672715264':
+  author: "Shaked Klein Orbach \U0001F1EE\U0001F1F1"
+  handle: shakedko
+  date: '2018-01-01T18:49:32Z'
+  lang: en
+  text: "Main focus for 2018:\n⛴️ Ship 5 products\n\U0001F4DA Read 5 books\n\U0001F938‍♂️ Learn 5 new calisthenics skills\n\U0001F5FA️ Travel to 5 destinations"
+  html: "<p>Main focus for 2018:<br>⛴️ Ship 5 products<br>\U0001F4DA Read 5 books<br>\U0001F938‍♂️ Learn 5 new calisthenics skills<br>\U0001F5FA️ Travel to 5 destinations</p>"
+'942087729000493056':
+  author: Jocko Willink
+  handle: jockowillink
+  date: '2017-12-16T17:43:12Z'
+  lang: en
+  text: DISCIPLINE EQUALS FREEDOM.
+  html: "<p>DISCIPLINE EQUALS FREEDOM.</p>"
+  links:
+  - https://t.co/m1AunPEgTy
+'936991970395938816':
+  author: Jason Fried
+  handle: jasonfried
+  date: '2017-12-02T16:14:28Z'
+  lang: en
+  text: Productivity is for machines, not for people. There’s nothing meaningful about packing some number of work units into some amount of time, or squeezing more into less. Think about how effective you’re being, not how productive you’re being.
+  html: "<p>Productivity is for machines, not for people. There’s nothing meaningful about packing some number of work units into some amount of time, or squeezing more into less. Think about how effective you’re being, not how productive you’re being.</p>"
+'935208670002020352':
+  author: aj
+  handle: ajlkn
+  date: '2017-11-27T18:08:16Z'
+  lang: en
+  text: |-
+    Pro tip: ship one thing every day
+
+    New feature, minor enhancement, or even a bug fix -- doesn't matter. Just keep that momentum going
+  html: "<p>Pro tip: ship one thing every day</p><p>New feature, minor enhancement, or even a bug fix -- doesn&#39;t matter. Just keep that momentum going</p>"
+'931871479683305472':
+  author: "Shaked Klein Orbach \U0001F1EE\U0001F1F1"
+  handle: shakedko
+  date: '2017-11-18T13:07:28Z'
+  lang: en
+  text: Weekends used to be Friday-Saturday, then I moved abroad and it became Friday-Sunday now I freelance/make stuff & it's Sunday-Sunday
+  html: "<p>Weekends used to be Friday-Saturday, then I moved abroad and it became Friday-Sunday now I freelance/make stuff &amp; it&#39;s Sunday-Sunday</p>"

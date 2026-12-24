@@ -28,12 +28,11 @@
         </h3>
       {% endunless %}
       {% if post.xlink %}
-        <div class="twitter-embed-container">
-          <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-width="550">
-            <a href="{{ post.xlink }}"></a>
-          </blockquote>
-          <a class="x-post-fallback" href="{{ post.xlink }}" target="_blank" rel="noopener noreferrer">{{ include.x_fallback_label | escape }}</a>
-        </div>
+        {% if post.content contains "twitter-tweet" %}
+          {{ post.content }}
+        {% else %}
+          {% include x-post-from-link.html xlink=post.xlink %}
+        {% endif %}
       {% elsif post.summary %}
         <p class="post-excerpt">{{ post.summary | markdownify | strip_html }}</p>
       {% endif %}
