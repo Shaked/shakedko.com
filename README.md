@@ -34,6 +34,25 @@ To run locally:
 3. Run `bundle exec jekyll serve` to start the local server
 4. Visit http://localhost:4000 in your browser
 
+### Keep a preview running
+
+On a Mac with Docker and Caddy, one command builds the site and keeps it served
+at `http://127.0.0.1:8081/shakedko/`. It starts at login and restarts if it
+stops:
+
+```bash
+scripts/preview-service.sh install
+```
+
+It serves a copy of the build, so switching branches does not change it. Run
+`scripts/preview-service.sh build` to refresh the copy from the current
+checkout. `status` shows whether it answers, and `remove` deletes it. It listens
+on this machine only. Set `PREVIEW_PORT` or `PREVIEW_PATH` during `install` to
+change the address. The other commands, and later installs, reuse what you set.
+
+The Caddy admin address is `127.0.0.1:2021`, so a review tool can show another
+build for a while. The next restart brings the installed copy back.
+
 ## Creating New Blog Posts
 
 1. Create a new file in `_posts/` with the format: `YYYY-MM-DD-title.md`
