@@ -29,14 +29,14 @@ concurrency:
 jobs:
   # Build job
   build:
-    # The pinned setup-ruby below does not support newer images yet.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Ruby
-        # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
-        uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
+        # Follow v1, not a fixed commit: each setup-ruby release only knows the
+        # runner images that existed then, and ubuntu-latest keeps moving.
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.1' # Not needed with a .ruby-version file
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
