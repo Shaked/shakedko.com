@@ -49,12 +49,7 @@
     }
   },
   "telegram": {
-    "enabled": true,
-    "transport": "actions",
-    "appName": "shakedko.com",
-    "kinds": {
-      "status": true
-    }
+    "enabled": false
   },
   "stackVersion": {
     "shaked-stack": "0.11.0",
