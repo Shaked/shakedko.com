@@ -1,16 +1,23 @@
 services:
   jekyll:
-    image: jekyll/jekyll:4.2.2
+    image: ruby:3.4
     container_name: shakedko-blog
+    working_dir: /srv/jekyll
+    entrypoint:
+      - /bin/sh
+      - -c
+      - '(bundle check || bundle install) && exec bundle exec "$$@"'
+      - sh
     environment:
       - JEKYLL_ENV=development
+      - LANG=C.UTF-8
     ports:
       - "4000:4000"
       - "35729:35729" # LiveReload port
     volumes:
       - .:/srv/jekyll
-      - jekyll_bundle:/usr/local/bundle
+      - ruby_3_4_bundle:/usr/local/bundle
     command: jekyll serve --host 0.0.0.0 --livereload --force_polling
 
 volumes:
-  jekyll_bundle:
+  ruby_3_4_bundle:
