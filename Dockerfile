@@ -1,10 +1,10 @@
-FROM jekyll/jekyll:4.2.2
+FROM ruby:3.4
 
 # Set working directory
 WORKDIR /srv/jekyll
 
-# Copy Gemfile
-COPY Gemfile* ./
+# Copy the site
+COPY . .
 
 # Install dependencies
 RUN bundle install
@@ -13,5 +13,5 @@ RUN bundle install
 EXPOSE 4000
 
 # Default command
-CMD ["jekyll", "serve", "--host", "0.0.0.0", "--livereload", "--force_polling"]
+CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--livereload", "--force_polling"]
 
