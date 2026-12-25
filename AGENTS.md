@@ -1,3 +1,4 @@
+Requires the stack and its required skills.
 # Agent instructions
 
 ## Review before push
