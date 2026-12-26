@@ -86,11 +86,22 @@ const probe = `(() => {
   });
 })()`;
 
+async function waitForPage(browser, sessionId) {
+  const expression = "document.readyState === 'complete' && document.querySelector('.nav-toggle') !== null";
+  for (let attempt = 0; attempt < 200; attempt++) {
+    const answer = await browser.call('Runtime.evaluate', { expression, returnByValue: true }, sessionId).catch(() => null);
+    if (answer?.result.value === true) return;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  fail('the page did not load');
+}
+
 async function measure(browser, url, width, expanded) {
   const target = await browser.call('Target.createTarget', { url });
   const attachment = await browser.call('Target.attachToTarget', { targetId: target.targetId, flatten: true });
   const sessionId = attachment.sessionId;
   await browser.call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await waitForPage(browser, sessionId);
   if (expanded) {
     await browser.call('Runtime.evaluate', { expression: "document.querySelector('.nav-toggle').click()" }, sessionId);
   }
