@@ -1,7 +1,6 @@
-# Site settings
+# Site settings, read by cmd/blog.
 title: Shaked Klein Orbach
 description: Random posts maybe old maybe new
-baseurl: ""
 url: "https://shakedko.com"
 x_profile: "https://x.com/shakedko"
 x_handle: "@shakedko"
@@ -9,73 +8,6 @@ linkedin_profile: "https://il.linkedin.com/in/shakedklein"
 github_profile: "https://github.com/shaked"
 github_handle: "@Shaked"
 
-# Ties the name to its profiles in the home page's structured data
-twitter:
-  username: shakedko
-social:
-  name: Shaked Klein Orbach
-  links:
-    - https://x.com/shakedko
-    - https://github.com/shaked
-    - https://il.linkedin.com/in/shakedklein
-
-# Build settings
-markdown: kramdown
-theme: minima
-plugins:
-  - jekyll-seo-tag
-  - jekyll-redirect-from
-  - jekyll-sitemap
-
-# Local runtime support is not part of the published site.
-exclude:
-  - AGENTS.md
-  - CLAUDE.md
-  - .agents
-  - .ollama
-  - Makefile
-  - scripts
-  - gems
-  - Gemfile
-  - Gemfile.lock
-  - Dockerfile
-  - docker-compose.yml
-  - README.md
-  - HEBREW_SETUP.md
-  - vendor
-
-# Pagination
-paginate: 5
-paginate_path: "/page:num/"
-
-# Collections
-collections:
-  posts_en:
-    output: true
-    permalink: /:year/:month/:day/:title/
-  posts_he:
-    output: true
-    permalink: /:title/
-
-# Default front matter
-defaults:
-  - scope:
-      path: ""
-      type: "posts_en"
-    values:
-      layout: "post"
-      author: "Shaked Klein Orbach"
-      lang: "en"
-      post_type: "thoughts"
-  - scope:
-      path: ""
-      type: "posts_he"
-    values:
-      layout: "post"
-      author: "Shaked Klein Orbach"
-      lang: "he"
-      post_type: "thoughts"
-  - scope:
-      path: "assets"
-    values:
-      sitemap: false
+# Old addresses that no post owns. A post lists its own under redirect_from.
+redirects:
+  /he.html: /he/

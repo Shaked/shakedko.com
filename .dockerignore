@@ -1,12 +1,7 @@
 _site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
-.bundle
+_e2e
 .git
 .gitignore
 README.md
 .DS_Store
 node_modules
-

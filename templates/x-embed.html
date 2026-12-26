@@ -1,0 +1,16 @@
+{{- /*
+Shows X's own embed. Until its script loads, and for search engines, feeds and
+readers without JavaScript, the same post shows from _data/tweets.yml.
+The link to the post must stay last: X's script reads the post ID from it.
+*/ -}}
+{{- define "x-label" }}{{ if eq . "he" }}לצפייה בפוסט המקורי ב-X{{ else }}View the original post on X{{ end }}{{ end -}}
+<blockquote class="twitter-tweet x-post"{{ if .Text }} cite="{{ .Address }}"{{ end }} data-dnt="true" data-theme="light" data-width="550" data-conversation="none" data-lang="{{ .PageLang }}">
+{{- if .Text }}
+<div class="x-post-author"><a href="https://x.com/{{ .Handle }}" rel="noopener noreferrer"><strong>{{ .Author }}</strong> <bdi class="x-post-handle">@{{ .Handle }}</bdi></a></div>
+<div class="x-post-text" lang="{{ .Lang }}" dir="{{ .Dir }}">{{ .Text }}</div>
+<div class="x-post-footer"><time class="post-date" datetime="{{ rfc3339 .Posted }}">{{ longDate .Posted .PageLang }}</time>
+{{ range .Links }}<a href="{{ . }}" rel="noopener noreferrer">{{ slice . 8 }}</a>{{ end }}<a class="x-post-link" href="{{ .Address }}" target="_blank" rel="noopener noreferrer">{{ template "x-label" .PageLang }}</a></div>
+{{ else -}}
+<a class="x-post-link" href="{{ .Address }}" target="_blank" rel="noopener noreferrer">{{ template "x-label" .PageLang }}</a>
+{{- end -}}
+</blockquote>

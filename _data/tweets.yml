@@ -1,4 +1,4 @@
-# Saved X posts, keyed by status ID. Written by scripts/x-posts.rb.
+# Saved X posts, keyed by status ID. Written by `blog sync-x`.
 ---
 '1987138427695804731':
   author: "Shaked Klein Orbach \U0001F1EE\U0001F1F1"

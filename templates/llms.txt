@@ -1,0 +1,24 @@
+{{- define "llms-posts" }}{{ range . }}- [{{ .Title }}]({{ abs .MarkdownURL }}): {{ .Date.Format "2006-01-02" }}{{ with or (summary .) (tweetText .) }}. {{ . }}{{ end }}
+{{ end }}{{ end -}}
+# {{ .Config.Title }}
+
+> {{ .Config.Description }}
+
+## Posts in English
+
+{{ template "llms-posts" .English }}
+## Posts in Hebrew
+
+{{ template "llms-posts" .Hebrew }}
+## Profiles
+
+- [X]({{ .Config.XProfile }})
+- [LinkedIn]({{ .Config.LinkedinProfile }})
+- [GitHub]({{ .Config.GithubProfile }})
+
+## Optional
+
+- [Full text of all posts]({{ abs "/llms-full.txt" }})
+- [English feed]({{ abs "/feed.xml" }}): Atom
+- [Hebrew feed]({{ abs "/he/feed.xml" }}): Atom
+- [Sitemap]({{ abs "/sitemap.xml" }})

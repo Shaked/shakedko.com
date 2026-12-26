@@ -1,0 +1,20 @@
+{{- $he := eq .Lang "he" -}}
+<div class="home"{{ if $he }} dir="rtl"{{ end }}>
+  {{- if $he }}
+  {{ template "post-list.html" list .Posts "אין עדיין פוסטים בעברית." "נעוץ" }}
+
+  <p class="rss-subscribe">הרשמה <a href="{{ rel "/he/feed.xml" }}">דרך RSS</a></p>
+
+  <div class="language-switcher">
+    <a href="{{ rel "/" }}">🇺🇸 English</a>
+  </div>
+  {{- else }}
+  {{ template "post-list.html" list .Posts "There are no posts yet." "Pinned" }}
+
+  <p class="rss-subscribe">subscribe <a href="{{ rel "/feed.xml" }}">via RSS</a></p>
+
+  <div class="language-switcher">
+    <a href="{{ rel "/he" }}">🇮🇱 עברית</a>
+  </div>
+  {{- end }}
+</div>

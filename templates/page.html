@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ .Lang }}"{{ if eq .Lang "he" }} dir="rtl"{{ end }}>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- template "search-tags.html" . }}
+  {{- /* Browsers keep assets for hours. The build time makes each deploy a new address. */}}
+  <link rel="stylesheet" href="{{ rel "/assets/css/style.css" }}?v={{ unix }}">
+  {{- if eq .Lang "he" }}
+  <link rel="alternate" type="application/atom+xml" title="{{ .Config.Title }} — עברית" href="{{ rel "/he/feed.xml" }}">
+  {{- else }}
+  <link rel="alternate" type="application/atom+xml" title="{{ .Config.Title }}" href="{{ rel "/feed.xml" }}">
+  {{- end }}
+  {{- with .Post }}
+  <link rel="alternate" type="text/markdown" title="{{ .Title }}" href="{{ rel .MarkdownURL }}">
+  {{- end }}
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ rel "/llms.txt" }}">
+</head>
+<body>
+  {{ template "header.html" . }}
+
+  <main class="page-content" aria-label="Content">
+    <div class="wrapper">
+      {{ .Content }}
+    </div>
+  </main>
+
+  {{ template "footer.html" . }}
+  {{- if .Post }}
+  <script>
+    // Hide images that no longer load, so a dead link doesn't show a broken icon.
+    document.querySelectorAll('.post-content img').forEach(function (image) {
+      function hide() { image.hidden = true; }
+      if (image.complete && image.naturalWidth === 0) hide();
+      else image.addEventListener('error', hide);
+    });
+  </script>
+  {{- if .HasCode }}
+  <script defer src="{{ rel "/assets/js/code-blocks.js" }}?v={{ unix }}"></script>
+  {{- end }}
+  {{- end }}
+  {{- if .HasTweet }}
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+  {{- end }}
+</body>
+</html>

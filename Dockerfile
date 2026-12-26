@@ -1,17 +1,14 @@
-FROM ruby:3.4
-
-# Set working directory
-WORKDIR /srv/jekyll
-
-# Copy the site
+FROM golang:1.27.5-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
 COPY . .
+RUN CGO_ENABLED=0 go build -o /blog ./cmd/blog
 
-# Install dependencies
-RUN bundle install
-
-# Expose port 4000
+FROM scratch
+COPY --from=build /blog /blog
+COPY --from=build /src /src
+WORKDIR /src
 EXPOSE 4000
-
-# Default command
-CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--livereload", "--force_polling"]
-
+ENTRYPOINT ["/blog"]
+CMD ["serve", "--addr", "0.0.0.0:4000"]

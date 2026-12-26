@@ -17,7 +17,7 @@ do it and update this file in the same change.
 - **Keep the current style** of white surfaces, purple accents and simple
   cards. Improve it in place. Do not redesign it.
 - Take colours, spacing, radii and shadows from the custom properties at the
-  top of `assets/css/style.scss`. Add a new property only when none fits.
+  top of `assets/css/style.css`. Add a new property only when none fits.
 
 ## Hebrew and English
 
@@ -51,7 +51,7 @@ do it and update this file in the same change.
 ## Browser caches
 
 - Browsers keep styles and scripts for hours. Link them with the `?v=` build
-  time, as `_layouts/default.html` does, so that a deploy shows at once.
+  time, as `templates/page.html` does, so that a deploy shows at once.
 
 ## Before you call it done
 

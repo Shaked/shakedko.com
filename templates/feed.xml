@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <link href="{{ abs .SelfURL }}" rel="self" type="application/atom+xml" />
+  <link href="{{ abs .HomeURL }}" rel="alternate" type="text/html" />
+  <updated>{{ rfc3339 .Built }}</updated>
+  <id>{{ abs .SelfURL }}</id>
+  <title>{{ xmlEscape .Title }}</title>
+  <subtitle>{{ xmlEscape .Description }}</subtitle>
+  {{- range .Posts }}
+  <entry>
+    <title>{{ xmlEscape (curlyQuotes .Title) }}</title>
+    <link href="{{ if .XLink }}{{ xmlEscape .XLink }}{{ else }}{{ abs .URL }}{{ end }}" rel="alternate" type="text/html" />
+    <published>{{ rfc3339 .Date }}</published>
+    <updated>{{ rfc3339 .Date }}</updated>
+    <id>{{ abs .ID }}</id>
+    <content type="html" xml:base="{{ abs .URL }}">{{ xmlEscape (content .) }}</content>
+    <author><name>{{ xmlEscape .Author }}</name></author>
+  </entry>
+  {{- end }}
+</feed>

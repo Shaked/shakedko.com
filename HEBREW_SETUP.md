@@ -95,8 +95,8 @@ he.shakedko.com
 - Layout adjusts for Hebrew text
 
 ### Separate Collections
-- English: `site.posts` collection
-- Hebrew: `site.posts_he` collection
+- English: `_posts_en/`
+- Hebrew: `_posts_he/`
 - Each maintains its own chronological order
 - Pinned posts work independently in each language
 

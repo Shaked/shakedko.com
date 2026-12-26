@@ -15,28 +15,43 @@ jobs:
     name: Build and check the site
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      LC_ALL: C.UTF-8
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          ruby-version: '3.4'
-          bundler-cache: true
-      - name: Build under a subpath
-        run: bundle exec jekyll build --baseurl /shakedko
-      - name: Check the language switch under a subpath
+          go-version-file: go.mod
+      - name: Check the code
         run: |
-          scripts/check-language-switch-subpaths.sh
-          scripts/test-check-language-switch-subpaths.sh
-      - name: Build
-        run: bundle exec jekyll build
+          test -z "$(gofmt -l .)"
+          go mod tidy -diff
+          go vet ./...
       - name: Check the site
-        run: make check-runners check-content check-feeds check-agents check-code-blocks check-review
+        run: make test
+      - name: Build
+        run: go run ./cmd/blog build
+      - name: Check the header in a browser
+        run: node scripts/test-header-geometry.mjs _site
+
+  e2e:
+    name: Compare the Jekyll and Go builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # The Jekyll site is in the history.
+          persist-credentials: false
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Build both and compare
+        run: make e2e
 
   secrets:
     name: Look for committed secrets

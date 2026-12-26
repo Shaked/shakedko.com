@@ -1,16 +1,16 @@
 version: 2
 updates:
-  - package-ecosystem: bundler
+  - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
     groups:
-      bundler:
+      gomod:
         patterns: ["*"]
         update-types: [minor, patch]
-      bundler-security:
+      gomod-security:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: docker

@@ -1,0 +1,16 @@
+{{- $he := eq .Lang "he" -}}
+<div class="home"{{ if $he }} dir="rtl"{{ end }}>
+  {{- if $he }}
+  {{ template "post-list.html" list .Posts "אין פוסטים בארכיון עדיין." "" }}
+
+  <div class="language-switcher">
+    <a href="{{ rel "/archive/" }}">🇺🇸 English</a>
+  </div>
+  {{- else }}
+  {{ template "post-list.html" list .Posts "There are no archived posts." "" }}
+
+  <div class="language-switcher">
+    <a href="{{ rel "/he/archive/" }}">🇮🇱 עברית</a>
+  </div>
+  {{- end }}
+</div>

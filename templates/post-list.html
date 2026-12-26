@@ -1,0 +1,27 @@
+<ul class="post-list">
+  {{- range .Posts }}
+    {{- $pinned := and .Pinned $.Pinned }}
+    <li class="post-item{{ if $pinned }} pinned-post{{ end }}{{ if .XLink }} x-post-card{{ end }}">
+      {{- if $pinned }}
+      <div class="post-badge">📌 {{ $.Pinned }}</div>
+      {{- end }}
+      {{ template "post-type.html" typeOf . }}
+      <span class="post-meta"><time class="post-date" datetime="{{ rfc3339 .Date }}">{{ longDate .Date .Lang }}</time></span>
+      {{- if .XLink }}
+      {{ $.ContentWithX . }}
+      {{- else }}
+      <h3>
+        <a class="post-link" href="{{ rel .URL }}">
+          {{ .Title }}
+        </a>
+      </h3>
+      {{- with summary . }}
+      <p class="post-excerpt">{{ . }}</p>
+      {{- end }}
+      {{- end }}
+    </li>
+  {{- end }}
+</ul>
+{{- if not .Posts }}
+<p class="no-posts">{{ .Empty }}</p>
+{{- end }}
