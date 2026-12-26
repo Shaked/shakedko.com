@@ -45,18 +45,6 @@ change the address. The other commands, and later installs, reuse what you set.
 The Caddy admin address is `127.0.0.1:2021`, so a review tool can show another
 build for a while. The next restart brings the installed copy back.
 
-## Comparing with Jekyll
-
-Jekyll built this site until December 2026. `make e2e` takes the last Jekyll
-version from the Git history, gives it the current posts, builds the site with
-both and compares every file. It needs Docker, and it runs on every pull
-request.
-
-The test fails on any difference that `internal/e2e/e2e_test.go` does not list
-under `expected`. It ignores what readers never get, such as spacing in the
-source. When you change the look of the site on purpose, the two stop matching:
-list the difference there, or remove the test once it has done its job.
-
 ## Creating New Blog Posts
 
 1. Create a new file in `_posts_en/` or `_posts_he/` with the format: `YYYY-MM-DD-title.md`
