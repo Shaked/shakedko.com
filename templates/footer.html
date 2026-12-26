@@ -14,9 +14,21 @@
         <bdi>{{ .Config.GithubHandle }}</bdi>
       </a>
       <p class="site-updated">
-        {{- if eq .Lang "he" }}עודכן{{ else }}Updated{{ end }} <time datetime="{{ rfc3339 .Built }}">{{ longDate .Built .Lang }}</time>
+        {{- if eq .Lang "he" }}עודכן{{ else }}Deployed{{ end }} <time datetime="{{ rfc3339 .Built }}">{{ longDate .Built .Lang }}</time>
         {{- with .Version }} · <a href="{{ $.Config.GithubProfile }}/shakedko.com/commit/{{ . }}"><bdi>{{ printf "%.7s" . }}</bdi></a>{{ end -}}
       </p>
     </div>
   </div>
+  <script>
+    // Pages are static, so the browser works out the age. Without this script the date stays.
+    (function () {
+      var time = document.querySelector('.site-updated time');
+      var minutes = Math.max(1, Math.floor((Date.now() - new Date(time.dateTime)) / 60000));
+      var units = [['year', 525600], ['month', 43200], ['week', 10080], ['day', 1440], ['hour', 60], ['minute', 1]];
+      var unit = units.find(function (unit) { return minutes >= unit[1]; });
+      var age = new Intl.RelativeTimeFormat(document.documentElement.lang).format(-Math.floor(minutes / unit[1]), unit[0]);
+      time.title = time.textContent;
+      time.textContent = age.replace(/\s*\(\d\)/, ''); // Hebrew says "לפני שעה (1)".
+    })();
+  </script>
 </footer>
