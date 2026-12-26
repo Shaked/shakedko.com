@@ -1,4 +1,4 @@
-.PHONY: help build serve test lint fmt sync-x clean open up stop down logs review review-stop review-status
+.PHONY: help build serve test e2e lint fmt sync-x clean open up stop down logs review review-stop review-status
 
 # Default target
 help:
@@ -6,6 +6,7 @@ help:
 	@echo "  make serve      - Serve the site at http://localhost:4000 and follow changes"
 	@echo "  make build      - Write the site to _site"
 	@echo "  make test       - Run all tests, including the checks of the built site"
+	@echo "  make e2e        - Build the site with Jekyll and with Go and compare every file (needs Docker)"
 	@echo "  make lint       - Run go vet and golangci-lint"
 	@echo "  make fmt        - Format the Go code"
 	@echo "  make sync-x     - Save the text of X posts that are not saved yet"
@@ -26,6 +27,10 @@ build:
 test:
 	go test -race ./...
 
+e2e:
+	scripts/build-jekyll.sh _e2e
+	JEKYLL_SITES="$(CURDIR)/_e2e" go test -count=1 -tags e2e -v ./internal/e2e
+
 lint:
 	go vet ./...
 	golangci-lint run
@@ -37,7 +42,7 @@ sync-x:
 	go run ./cmd/blog sync-x
 
 clean:
-	rm -rf _site
+	rm -rf _site _e2e
 
 open:
 	open http://localhost:4000

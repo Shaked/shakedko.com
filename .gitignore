@@ -1,5 +1,6 @@
 # Build
 _site/
+_e2e/
 
 # macOS
 .DS_Store
