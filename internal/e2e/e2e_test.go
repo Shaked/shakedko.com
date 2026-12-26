@@ -20,6 +20,7 @@ import (
 	"strings"
 	"testing"
 	"time"
+	"unicode"
 
 	"github.com/Shaked/shakedko.com/internal/site"
 	"go.yaml.in/yaml/v4"
@@ -30,65 +31,11 @@ import (
 var onlyJekyll = []string{"assets/main.css", "assets/minima-social-icons.svg", "redirects.json"}
 
 // expected holds every other difference: the lines that only Jekyll wrote and
-// the lines that only Go wrote. The test also fails when one no longer occurs.
-var expected = map[string]change{
-	"2011/07/15/using-iframes-and-cross-domain-scripting/index.html":           list,
-	"2015/06/29/couchsurfing-privacy-issues/index.html":                        couchsurfing,
-	"2015/07/08/hinge-privacy-issues/index.html":                               hinge,
-	"2015/08/24/how-to-write-a-privacy-oriented-api-when-using-sso/index.html": sso,
-	"feed.xml": {
-		slices.Concat(sso.jekyll, hinge.jekyll, couchsurfing.jekyll, list.jekyll),
-		slices.Concat(sso.golang, hinge.golang, couchsurfing.golang, list.golang),
-	},
-}
+// the lines that only Go wrote. It is empty because there are none. The test
+// also fails when a listed difference no longer occurs.
+var expected = map[string]change{}
 
-type lines = []string
-
-type change struct{ jekyll, golang lines }
-
-// The pages and the feed differ in the same way.
-var (
-	// The post numbers this list from 3. Jekyll always started at 1.
-	list = change{lines{
-		`<ol>`,
-	}, lines{
-		`<ol start=3>`,
-	}}
-	// Jekyll dropped the placeholders that these three posts contain.
-	couchsurfing = change{lines{
-		`On your desktop, search for the following URL: https://hapi.couchsurfing.com/api/v2/users/`,
-		`On your desktop, search for the following URL: https://hapi.couchsurfing.com/api/v2/users/`,
-	}, lines{
-		`On your desktop, search for the following URL: https://hapi.couchsurfing.com/api/v2/users/{{user-id}}`,
-		`On your desktop, search for the following URL: https://hapi.couchsurfing.com/api/v2/users/{{user-id}}`,
-	}}
-	hinge = change{lines{
-		`On your desktop, search for the following URL: https://prod-hinge-mobileservices.herokuapp.com/api/v1/users//profile//?origin=potential_match&subject_fbid=`,
-		`https://www.facebook.com/profile.php?id=`,
-		`On your desktop, search for the following URL: https://prod-hinge-mobileservices.herokuapp.com/api/v1/users//profile//?origin=potential_match&subject_fbid=`,
-		`On your desktop, search for the following URL: https://prod-hinge-mobileservices.herokuapp.com/api/v1/users//profile//?origin=potential_match&subject_fbid=`,
-		`Change the with another FacebookID and hit the URL again. If it user is not in their database, the following result will come back:`,
-	}, lines{
-		`On your desktop, search for the following URL: https://prod-hinge-mobileservices.herokuapp.com/api/v1/users/{{UserID}}/profile/{{ProfileID}}/?origin=potential_match&subject_fbid={{FacebookID}}`,
-		`https://www.facebook.com/profile.php?id={{FacebookID}}`,
-		`On your desktop, search for the following URL: https://prod-hinge-mobileservices.herokuapp.com/api/v1/users/{{UserID}}/profile/{{ProfileID}}/?origin=potential_match&subject_fbid={{FacebookID}}`,
-		`On your desktop, search for the following URL: https://prod-hinge-mobileservices.herokuapp.com/api/v1/users/{{UserID}}/profile/{{ProfileID}}/?origin=potential_match&subject_fbid={{FacebookID}}`,
-		`Change the {{FacebookID}} with another FacebookID and hit the URL again. If it user is not in their database, the following result will come back:`,
-	}}
-	sso = change{lines{
-		`<a href=https://www.facebook.com/photo.php?fbid=>`,
-		`https://www.facebook.com/photo.php?fbid=`,
-		`while replacing ` + "`" + `` + "`" + ` with the relevant photo id. I know that this can be blocked by the user as well, but I think that the actual responsibility belongs to the company.`,
-	}, lines{
-		`<a href=https://www.facebook.com/photo.php?fbid=%7B%7BFacebookPictureID%7D%7D>`,
-		`https://www.facebook.com/photo.php?fbid={{FacebookPictureID}}`,
-		`while replacing`,
-		`<code>`,
-		`{{FacebookPictureID}}`,
-		`</code>`,
-		`with the relevant photo id. I know that this can be blocked by the user as well, but I think that the actual responsibility belongs to the company.`,
-	}}
-)
+type change struct{ jekyll, golang []string }
 
 func TestSameSiteAsJekyll(t *testing.T) {
 	jekyll := os.Getenv("JEKYLL_SITES")
@@ -165,7 +112,6 @@ func compare(t *testing.T, before, after site.Files) {
 var (
 	version       = regexp.MustCompile(`\?v=\d+`)
 	scriptComment = regexp.MustCompile(`(?m)^\s*//.*$`)
-	quotes        = strings.NewReplacer("“", `"`, "”", `"`)
 )
 
 // meaning turns a file into lines that are equal when browsers, feed readers
@@ -208,8 +154,9 @@ func meaning(t *testing.T, name string, data []byte) []string {
 	return lines
 }
 
-// htmlLines lists tags and text. It leaves out the colours inside code blocks,
-// the time in addresses of styles and scripts, and the name of the generator.
+// htmlLines lists tags and text. Code blocks are listed with the colour of each
+// part, not with the names of the tokens. It leaves out the time in addresses
+// of styles and scripts, and the name of the generator.
 func htmlLines(text string) ([]string, error) {
 	document, err := html.Parse(strings.NewReader(text))
 	if err != nil {
@@ -238,6 +185,10 @@ func htmlLines(text string) ([]string, error) {
 			parent = node.Parent.Data
 		}
 		if node.Type == html.TextNode {
+			if code {
+				words.WriteString(coloured(node))
+				return
+			}
 			words.WriteString(node.Data)
 			return
 		}
@@ -279,6 +230,46 @@ func script(text string) string {
 	return scriptComment.ReplaceAllString(text, "")
 }
 
+// The token classes that style.css gives one colour in posts.
+var colours = map[string]string{}
+
+func init() {
+	for colour, classes := range map[string]string{
+		"":         "n nx w",
+		"comment":  "c c1 cm cs cp",
+		"keyword":  "k kd kr kn kp ow gp",
+		"constant": "kc no m mi mf mh mo il",
+		"string":   "s s1 s2 sb sc sd se sh si sx sr ss dl",
+		"name":     "nl na nt nb nf nc kt nv",
+		"muted":    "o p pi go",
+	} {
+		for class := range strings.FieldsSeq(classes) {
+			colours[class] = colour
+		}
+	}
+}
+
+// coloured writes a colour before each character of code that is not a space,
+// so that it does not matter how the code was split into tokens.
+func coloured(node *html.Node) string {
+	colour := ""
+	if node.Parent.Data == "span" && len(node.Parent.Attr) > 0 {
+		class := node.Parent.Attr[0].Val
+		known := false
+		if colour, known = colours[class]; !known {
+			colour = class
+		}
+	}
+	var out strings.Builder
+	for _, char := range node.Data {
+		if colour != "" && !unicode.IsSpace(char) {
+			out.WriteString("[" + colour + "]")
+		}
+		out.WriteRune(char)
+	}
+	return out.String()
+}
+
 func isGenerator(node *html.Node) bool {
 	return node.Data == "meta" && slices.Contains(node.Attr, html.Attribute{Key: "name", Val: "generator"})
 }
@@ -288,8 +279,6 @@ func tag(node *html.Node) string {
 	for _, attribute := range node.Attr {
 		value := version.ReplaceAllString(attribute.Val, "")
 		switch {
-		case attribute.Key == "alt":
-			value = quotes.Replace(value)
 		case node.Data == "code" && value == "language-plaintext highlighter-rouge":
 			continue // No style uses these names on code in a sentence.
 		}

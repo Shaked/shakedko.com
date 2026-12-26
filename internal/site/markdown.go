@@ -8,20 +8,19 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/alecthomas/chroma/v2"
-	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer"
 	goldmarkhtml "github.com/yuin/goldmark/renderer/html"
+	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
 )
 
 var markdown = goldmark.New(
 	goldmark.WithExtensions(extension.Table, extension.Strikethrough, extension.Footnote, extension.Typographer),
-	goldmark.WithParserOptions(parser.WithAutoHeadingID()),
+	goldmark.WithParserOptions(parser.WithAutoHeadingID(), parser.WithASTTransformers(util.Prioritized(listsFromOne{}, 100))),
 	goldmark.WithRendererOptions(
 		goldmarkhtml.WithUnsafe(), // Posts are written by the owner and embed HTML.
 		renderer.WithNodeRenderers(util.Prioritized(codeRenderer{}, 100)),
@@ -31,8 +30,25 @@ var markdown = goldmark.New(
 // boldBeforeWord finds "**Note:**text", which CommonMark does not read as bold.
 var boldBeforeWord = regexp.MustCompile("\\*\\*([^*`\\n]+[:.!?])\\*\\*(\\pL)")
 
+// placeholder is a Liquid variable. Jekyll replaced all of them with nothing,
+// so readers never saw the ones that some posts contain.
+var placeholder = regexp.MustCompile(`\{\{[^{}]*\}\}`)
+
+// listsFromOne numbers every list from 1, whatever number the post starts at.
+type listsFromOne struct{}
+
+func (listsFromOne) Transform(document *ast.Document, _ text.Reader, _ parser.Context) {
+	_ = ast.Walk(document, func(node ast.Node, _ bool) (ast.WalkStatus, error) {
+		if list, ok := node.(*ast.List); ok && list.IsOrdered() {
+			list.Start = 1
+		}
+		return ast.WalkContinue, nil
+	})
+}
+
 func renderMarkdown(source string) (string, error) {
 	source = mapProse(source, func(prose string) string {
+		prose = placeholder.ReplaceAllString(prose, "")
 		return boldBeforeWord.ReplaceAllString(prose, "<strong>$1</strong>$2")
 	})
 	var out bytes.Buffer
@@ -40,8 +56,14 @@ func renderMarkdown(source string) (string, error) {
 	if err := markdown.Convert([]byte(source), &out, parser.WithContext(context)); err != nil {
 		return "", err
 	}
-	return out.String(), nil
+	return imageText.ReplaceAllStringFunc(out.String(), straightQuotes.Replace), nil
 }
+
+// The description of an image keeps the quotes as they were typed.
+var (
+	imageText      = regexp.MustCompile(`<img [^>]*\balt="[^"]*"`)
+	straightQuotes = strings.NewReplacer("&ldquo;", "&quot;", "&rdquo;", "&quot;", "&lsquo;", "'", "&rsquo;", "'")
+)
 
 // headingIDs names headings after their words in any script, so links to
 // sections of Hebrew posts work too.
@@ -94,38 +116,6 @@ func (codeRenderer) render(w util.BufWriter, source []byte, node ast.Node, enter
 	}
 	_, err := w.WriteString("</code></pre></div></div>\n")
 	return ast.WalkContinue, err
-}
-
-func highlight(w util.BufWriter, language, code string) error {
-	lexer := lexers.Get(language)
-	if lexer == nil {
-		_, err := w.WriteString(html.EscapeString(code))
-		return err
-	}
-	tokens, err := chroma.Coalesce(lexer).Tokenise(nil, code)
-	if err != nil {
-		return err
-	}
-	for token := range tokens.Stdlib() {
-		text := html.EscapeString(token.Value)
-		if class := tokenClass(token.Type); class != "" {
-			text = `<span class="` + class + `">` + text + `</span>`
-		}
-		if _, err := w.WriteString(text); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func tokenClass(kind chroma.TokenType) string {
-	for kind > 0 {
-		if class, found := chroma.StandardTypes[kind]; found {
-			return class
-		}
-		kind = kind.Parent()
-	}
-	return ""
 }
 
 var (

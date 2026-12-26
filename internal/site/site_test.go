@@ -375,7 +375,10 @@ func TestCodeBlocks(t *testing.T) {
 
 func TestMarkdown(t *testing.T) {
 	for source, want := range map[string]string{
-		"**Note:**text": "<p><strong>Note:</strong>text</p>\n",
+		"a {{X}} b `{{Y}}`":      "<p>a  b ``</p>\n",
+		"3. a":                   "<ol>\n<li>a</li>\n</ol>\n",
+		"![\"a\"](/b.png) \"c\"": "<p><img src=\"/b.png\" alt=\"&quot;a&quot;\"> &ldquo;c&rdquo;</p>\n",
+		"**Note:**text":          "<p><strong>Note:</strong>text</p>\n",
 		"## כותרת אחת\n\n## כותרת אחת": "<h2 id=\"כותרת-אחת\">כותרת אחת</h2>\n<h2 id=\"כותרת-אחת-1\">כותרת אחת</h2>\n",
 		"```\na < b {{x}}\n```":        "<div class=\"language-plaintext highlighter-rouge\"><div class=\"highlight\"><pre class=\"highlight\"><code>a &lt; b {{x}}\n</code></pre></div></div>\n",
 		"```php\n$a;\n```":             "<div class=\"language-php highlighter-rouge\"><div class=\"highlight\"><pre class=\"highlight\"><code><span class=\"nv\">$a</span><span class=\"p\">;</span>\n</code></pre></div></div>\n",
@@ -385,6 +388,31 @@ func TestMarkdown(t *testing.T) {
 			t.Fatal(err)
 		}
 		equal(t, source, got, want)
+	}
+}
+
+func TestCodeColours(t *testing.T) {
+	for _, test := range []struct{ language, code, want string }{
+		{"go", "f(6)", "f:nx (:p 6:mi ):p"},
+		{"js", "1E3", "1:mi E3:nx"},
+		{"json", `"a": ["b"]`, `"a":nl ::p [:p "b":s2 ]:p`},
+		{"bash", "$ ls -la | wc", "$:nv ls:nb -la:nt |: wc:nb"},
+	} {
+		var out strings.Builder
+		if err := highlight(&out, test.language, test.code); err != nil {
+			t.Fatal(err)
+		}
+		document, err := html.Parse(strings.NewReader("<pre>" + out.String() + "</pre>"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for node := range document.Descendants() {
+			if text := strings.TrimSpace(node.Data); node.Type == html.TextNode && text != "" {
+				got = append(got, text+":"+element{node.Parent}.attr("class"))
+			}
+		}
+		equal(t, test.language, strings.Join(got, " "), test.want)
 	}
 }
 

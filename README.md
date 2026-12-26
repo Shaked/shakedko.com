@@ -54,9 +54,8 @@ request.
 
 The test fails on any difference that `internal/e2e/e2e_test.go` does not list
 under `expected`. It ignores what readers never get, such as spacing in the
-source, and the colours inside code blocks. When you change the look of the
-site on purpose, the two stop matching: list the difference there, or remove the
-test once it has done its job.
+source. When you change the look of the site on purpose, the two stop matching:
+list the difference there, or remove the test once it has done its job.
 
 ## Creating New Blog Posts
 
