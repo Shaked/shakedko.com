@@ -437,6 +437,9 @@ func TestPostOptions(t *testing.T) {
 	// The address uses the UTC day.
 	post := parse(t, files, "2024/01/02/a/index.html")
 	equal(t, "type without a label", post.one(t, "div.post-type").text(), "Brand new")
+	if !strings.Contains(post.one(t, "article.post").text(), "Shaked Klein Orbach") || strings.Contains(string(files["feed.xml"]), "<name></name>") {
+		t.Error("a post without an author needs the default one")
+	}
 	equal(t, "code is not an embed", len(post.all("blockquote.twitter-tweet")), 0)
 	if !strings.Contains(string(files["old.html"]), "https://shakedko.com/2023/01/01/b/") {
 		t.Error("the old address does not redirect")

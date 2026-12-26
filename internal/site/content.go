@@ -109,6 +109,9 @@ func readYAML(source fs.FS, name string, into any) error {
 	return nil
 }
 
+// defaultAuthor wrote every post that does not name someone else.
+const defaultAuthor = "Shaked Klein Orbach"
+
 // loadPosts returns the published posts by language, newest first.
 func loadPosts(source fs.FS) (map[string][]*Post, error) {
 	posts := map[string][]*Post{}
@@ -180,7 +183,7 @@ func loadPost(source fs.FS, file string, c collection) (*Post, error) {
 	}
 	return &Post{
 		Title: fm.Title, Lang: c.lang, Image: fm.Image, Summary: fm.Summary, XLink: fm.XLink,
-		Author: fm.Author, PostType: orDefault(fm.PostType, "thoughts"),
+		Author: orDefault(fm.Author, defaultAuthor), PostType: orDefault(fm.PostType, "thoughts"),
 		Tags: fm.Tags, RedirectFrom: fm.RedirectFrom, Pinned: fm.Pinned, Archived: fm.Archived,
 		Date: date, URL: c.url(date, name[2]), Body: string(body), file: file,
 	}, nil
