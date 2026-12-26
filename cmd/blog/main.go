@@ -40,8 +40,9 @@ func run(command string, args []string) error {
 	case "build":
 		base := flags.String("baseurl", "", "path the site is served under, such as /shakedko")
 		out := flags.String("out", "_site", "folder to write, which is emptied first")
+		version := flags.String("version", "", "commit to show in the footer")
 		_ = flags.Parse(args)
-		return build(*base, *out)
+		return build(*base, *out, *version)
 	case "serve":
 		address := flags.String("addr", "localhost:4000", "address to listen on")
 		_ = flags.Parse(args)
@@ -55,8 +56,8 @@ func run(command string, args []string) error {
 	return fmt.Errorf("unknown command %q\n\n%s", command, usage)
 }
 
-func build(base, out string) error {
-	files, err := site.Build(os.DirFS("."), base, time.Now())
+func build(base, out, version string) error {
+	files, err := site.Build(os.DirFS("."), base, time.Now(), version)
 	if err != nil {
 		return err
 	}

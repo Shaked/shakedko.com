@@ -30,7 +30,7 @@ func (p *Preview) current() (Files, error) {
 		return nil, err
 	}
 	if p.files == nil || !newest.Equal(p.seen) {
-		p.files, p.err = Build(p.source, "", time.Now())
+		p.files, p.err = Build(p.source, "", time.Now(), "")
 		p.seen = newest
 	}
 	return p.files, p.err

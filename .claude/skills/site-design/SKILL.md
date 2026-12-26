@@ -19,6 +19,12 @@ do it and update this file in the same change.
 - Take colours, spacing, radii and shadows from the custom properties at the
   top of `assets/css/style.css`. Add a new property only when none fits.
 
+## Last update
+
+- **The footer shows when the site was last updated, very small and only there
+  for those who look.** It has the build date and the short commit, which links
+  to GitHub. The deploy fills in both.
+
 ## Hebrew and English
 
 - Every change must work on both. Hebrew pages are right to left.

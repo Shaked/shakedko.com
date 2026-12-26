@@ -13,6 +13,10 @@
         </svg>
         <bdi>{{ .Config.GithubHandle }}</bdi>
       </a>
+      <p class="site-updated">
+        {{- if eq .Lang "he" }}עודכן{{ else }}Updated{{ end }} <time datetime="{{ rfc3339 .Built }}">{{ longDate .Built .Lang }}</time>
+        {{- with .Version }} · <a href="{{ $.Config.GithubProfile }}/shakedko.com/commit/{{ . }}"><bdi>{{ printf "%.7s" . }}</bdi></a>{{ end -}}
+      </p>
     </div>
   </div>
 </footer>

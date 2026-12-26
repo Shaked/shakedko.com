@@ -1460,6 +1460,18 @@ html:has(.code-viewer[open]) {
   color: var(--color-purple);
 }
 
+.site-updated {
+  margin: 0;
+  margin-inline-start: auto;
+  color: var(--color-text-subtle);
+  font-size: 11px;
+}
+
+.site-updated a {
+  display: inline;
+  color: inherit;
+}
+
 .social-icon {
   vertical-align: middle;
 }
