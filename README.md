@@ -1,38 +1,30 @@
 # shakedko.com
 
-Personal blog hosted on GitHub Pages with Jekyll.
+Personal blog, built by a small Go program and hosted on GitHub Pages.
 
 ## Structure
 
-This repository contains a complete GitHub Pages structure using Jekyll:
+- **_posts_en/**, **_posts_he/** - Posts in Markdown, named `YYYY-MM-DD-title.md`
+- **templates/** - HTML, feed, sitemap and text templates
+- **assets/** - Styles, scripts, icons and images, copied as they are
+- **_config.yml** - Site title, description, author and redirects
+- **_data/** - Post type labels and the saved text of X posts
+- **cmd/blog/** - The command that builds and serves the site
+- **internal/** - The generator, the X post sync and their tests
 
-- **_config.yml** - Jekyll configuration file
-- **_posts/** - Directory for blog posts (use format: YYYY-MM-DD-title.md)
-- **_layouts/** - HTML templates for pages
-  - default.html - Main page layout
-  - post.html - Blog post layout
-- **_includes/** - Reusable HTML components
-  - header.html - Site header with navigation
-  - footer.html - Site footer
-- **assets/css/** - Stylesheets
-  - style.scss - Custom CSS styles
-- **index.html** - Homepage that lists blog posts
-- **Gemfile** - Ruby dependencies for local development
+Go is the only thing you need. `go.mod` has the version and the libraries.
 
 ## Getting Started
 
-### Viewing on GitHub Pages
+```bash
+make serve   # http://localhost:4000, follows changes when you reload
+make test    # tests the generator and the pages it builds
+make build   # writes _site
+```
 
-Once this is merged to the main branch and GitHub Pages is enabled in repository settings, the site will be available at https://shakedko.com
+Without Go, `make up` runs the same server in Docker.
 
-### Local Development
-
-To run locally:
-
-1. Install Ruby and Bundler
-2. Run `bundle install` to install dependencies
-3. Run `bundle exec jekyll serve` to start the local server
-4. Visit http://localhost:4000 in your browser
+A push to `main` deploys the site to https://shakedko.com.
 
 ### Keep a preview running
 
@@ -55,7 +47,7 @@ build for a while. The next restart brings the installed copy back.
 
 ## Creating New Blog Posts
 
-1. Create a new file in `_posts/` with the format: `YYYY-MM-DD-title.md`
+1. Create a new file in `_posts_en/` or `_posts_he/` with the format: `YYYY-MM-DD-title.md`
 2. Add front matter at the top:
    ```yaml
    ---
@@ -85,8 +77,8 @@ The collection defaults set the effective `lang` value (`en` or `he`). Do not
 copy an X-post document into the other collection. If a document declares
 `lang` explicitly, it must match its collection. Use the canonical status URL
 without fragments (for example, no trailing `#`). Run
-`scripts/check-x-post-language.sh` before committing; it rejects duplicate
-normalized X URLs and collection/language mismatches.
+`make build` before committing; it rejects duplicate X posts and
+collection/language mismatches.
 
 ## Content for LLMs and agents
 
@@ -99,10 +91,6 @@ steps:
 - Every post has a Markdown copy at its own address with `.md` in place of the
   trailing slash, such as `/2018/01/22/discipline.md`.
 - `/robots.txt` and `/sitemap.xml` help crawlers find everything.
-
-The local gem in `gems/jekyll-agent-markdown` writes the Markdown copies.
-GitHub Pages ignores `_plugins`, so the code has to be a gem. Run
-`make check-agents` after a build to validate the output.
 
 ## Redirecting Old URLs
 
@@ -120,12 +108,8 @@ If you're migrating content from an old blog and want to preserve old URLs, you 
    ---
    ```
 
-2. The `jekyll-redirect-from` plugin will automatically create HTML files at those old URLs that redirect to your new post URL.
+2. The build creates HTML files at those old URLs that redirect to your new post URL.
 
-3. Example: A post created as `_posts/2013-11-23-tinder-privacy-issues.md` will be available at `/2013/11/23/tinder-privacy-issues/`, but can also redirect from `/2013/Nov/23/tinder-privacy-issues.html` by adding it to `redirect_from`.
+3. Example: A post created as `_posts_en/2013-11-23-tinder-privacy-issues.md` will be available at `/2013/11/23/tinder-privacy-issues/`, but can also redirect from `/2013/Nov/23/tinder-privacy-issues.html` by adding it to `redirect_from`.
 
-See `_posts/2013-11-23-tinder-privacy-issues.md` for a working example.
-
-## Example Blog Post
-
-An example blog post has been created at `_posts/2025-11-09-welcome-to-my-blog.md` demonstrating the structure and Markdown features. You can replace or delete this when you're ready.
+See `_posts_en/2013-11-23-tinder-privacy-issues.md` for a working example.

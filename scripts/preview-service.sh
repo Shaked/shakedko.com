@@ -62,7 +62,7 @@ unload() {
 build() {
   local compose
   compose=$(find_tool docker-compose)
-  (cd "$root" && "$compose" run --rm jekyll jekyll build --baseurl "$path")
+  (cd "$root" && "$compose" run --rm blog go run ./cmd/blog build --baseurl "$path")
   [ -s "$root/_site/index.html" ] || fail 'the build has no index.html'
   mkdir -p "$state/site"
   rsync -a --delete "$root/_site/" "$state/site/"

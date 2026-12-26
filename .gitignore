@@ -1,12 +1,5 @@
-# Jekyll
+# Build
 _site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-
-# Bundler
-.bundle/
-vendor/
 
 # macOS
 .DS_Store

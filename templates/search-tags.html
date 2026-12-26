@@ -1,0 +1,24 @@
+
+  <title>{{ .SearchTitle }} | {{ .Config.Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ abs .URL }}">
+  <meta property="og:title" content="{{ .SearchTitle }}">
+  <meta property="og:description" name="twitter:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ abs .URL }}">
+  <meta property="og:site_name" content="{{ .Config.Title }}">
+  <meta property="og:locale" content="{{ if or .Post (eq .Lang "he") }}{{ .Lang }}{{ else }}en_US{{ end }}">
+  <meta property="og:type" content="{{ if .Post }}article{{ else }}website{{ end }}">
+  <meta name="twitter:card" content="{{ if and .Post .Post.Image }}summary_large_image{{ else }}summary{{ end }}">
+  <meta name="twitter:title" content="{{ .SearchTitle }}">
+  <meta name="twitter:site" content="{{ .Config.XHandle }}">
+  {{- with .Post }}
+  <meta name="author" content="{{ .Author }}">
+  <meta name="twitter:creator" content="{{ $.Config.XHandle }}">
+  <meta property="article:published_time" content="{{ rfc3339 .Date }}">
+  <meta property="article:modified_time" content="{{ rfc3339 .Date }}">
+  {{- with .Image }}
+  <meta property="og:image" content="{{ abs . }}">
+  <meta name="twitter:image" content="{{ abs . }}">
+  {{- end }}
+  {{- end }}
+  <script type="application/ld+json">{{ .StructuredData }}</script>

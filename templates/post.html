@@ -1,0 +1,24 @@
+<article class="post" itemscope itemtype="http://schema.org/BlogPosting"{{ if eq .Lang "he" }} dir="rtl"{{ end }}>
+  <header class="post-header">
+    {{ template "post-type.html" typeOf .Post }}
+    <h1 class="post-title" itemprop="name headline">{{ .Post.Title }}</h1>
+    <p class="post-meta">
+      <time class="post-date" datetime="{{ rfc3339 .Post.Date }}" itemprop="datePublished">{{ longDate .Post.Date .Lang }}</time>
+      {{- with .Post.Author }}
+        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">{{ . }}</span></span>
+      {{- end }}
+    </p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    {{ .ContentWithX .Post }}
+  </div>
+
+  {{- with .Post.Tags }}
+  <aside class="post-tags" aria-label="{{ if eq $.Lang "he" }}תגיות{{ else }}Tags{{ end }}">
+    {{- range . }}
+      <span class="tag">{{ . }}</span>
+    {{- end }}
+  </aside>
+  {{- end }}
+</article>

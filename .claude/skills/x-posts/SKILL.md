@@ -1,6 +1,6 @@
 ---
 name: x-posts
-description: Agreed way to show X posts (tweets) on the blog. Use before adding, embedding, restyling or removing a tweet, or changing twitter-embed.html or the X widget script.
+description: Agreed way to show X posts (tweets) on the blog. Use before adding, embedding, restyling or removing a tweet, or changing templates/x-embed.html or the X widget script.
 ---
 
 # X posts

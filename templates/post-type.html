@@ -1,0 +1,6 @@
+<div class="post-type">
+  {{- if .Icon }}
+  <img src="{{ rel (print "/assets/icons/post-types/" .Icon) }}" alt="" aria-hidden="true" width="18" height="18">
+  {{- end }}
+  <span>{{ .Name }}</span>
+</div>

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  // Keep in step with .code-block.is-collapsed in assets/css/style.scss.
+  // Keep in step with .code-block.is-collapsed in assets/css/style.css.
   var COLLAPSED_HEIGHT = 420;
   // Don't fold a block just to hide a few lines.
   var MIN_HIDDEN_HEIGHT = 120;
