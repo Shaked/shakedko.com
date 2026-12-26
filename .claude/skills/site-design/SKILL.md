@@ -21,9 +21,12 @@ do it and update this file in the same change.
 
 ## Last update
 
-- **The footer shows when the site was last updated, very small and only there
-  for those who look.** It has the build date and the short commit, which links
+- **The footer shows when the site was last deployed, very small and only there
+  for those who look.** It has the build time and the short commit, which links
   to GitHub. The deploy fills in both.
+- **It says how long ago that was, such as "Deployed 2 hours ago".** The browser
+  works out the age. The date shows on hover, and in place of the age when
+  scripts are off.
 
 ## Hebrew and English
 

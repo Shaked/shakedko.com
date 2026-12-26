@@ -112,7 +112,7 @@ func TestLanguages(t *testing.T) {
 func TestLastUpdate(t *testing.T) {
 	files := buildSite(t, repository, "")
 	for name, want := range map[string]string{
-		"index.html":    "Updated Jan 2, 2026 · 0123456",
+		"index.html":    "Deployed Jan 2, 2026 · 0123456",
 		"he/index.html": "עודכן 2 בינואר 2026 · 0123456",
 	} {
 		updated := parse(t, files, name).one(t, "p.site-updated")
