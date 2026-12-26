@@ -31,9 +31,14 @@ import (
 var onlyJekyll = []string{"assets/main.css", "assets/minima-social-icons.svg", "redirects.json"}
 
 // expected holds every other difference: the lines that only Jekyll wrote and
-// the lines that only Go wrote. It is empty because there are none. The test
-// also fails when a listed difference no longer occurs.
-var expected = map[string]change{}
+// the lines that only Go wrote. The test also fails when a listed difference no
+// longer occurs.
+var expected = map[string]change{
+	"assets/css/style.css": {golang: []string{
+		".site-updated{margin:0;margin-inline-start:auto;color:var(--color-text-subtle);font-size:11px}",
+		".site-updated a{display:inline;color:inherit}",
+	}},
+}
 
 type change struct{ jekyll, golang []string }
 
@@ -45,7 +50,7 @@ func TestSameSiteAsJekyll(t *testing.T) {
 	for name, base := range map[string]string{"root": "", "subpath": "/shakedko"} {
 		t.Run(name, func(t *testing.T) {
 			before := readSite(t, os.DirFS(path.Join(jekyll, name)))
-			after, err := site.Build(os.DirFS("../.."), base, time.Now())
+			after, err := site.Build(os.DirFS("../.."), base, time.Now(), "")
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -156,7 +161,8 @@ func meaning(t *testing.T, name string, data []byte) []string {
 
 // htmlLines lists tags and text. Code blocks are listed with the colour of each
 // part, not with the names of the tokens. It leaves out the time in addresses
-// of styles and scripts, and the name of the generator.
+// of styles and scripts, the name of the generator, and the last update in the
+// footer, which Jekyll never had.
 func htmlLines(text string) ([]string, error) {
 	document, err := html.Parse(strings.NewReader(text))
 	if err != nil {
@@ -190,6 +196,9 @@ func htmlLines(text string) ([]string, error) {
 				return
 			}
 			words.WriteString(node.Data)
+			return
+		}
+		if isLastUpdate(node) {
 			return
 		}
 		show := node.Type == html.ElementNode && (!code || node.Data != "span") && !isGenerator(node)
@@ -272,6 +281,10 @@ func coloured(node *html.Node) string {
 
 func isGenerator(node *html.Node) bool {
 	return node.Data == "meta" && slices.Contains(node.Attr, html.Attribute{Key: "name", Val: "generator"})
+}
+
+func isLastUpdate(node *html.Node) bool {
+	return node.Data == "p" && slices.Contains(node.Attr, html.Attribute{Key: "class", Val: "site-updated"})
 }
 
 func tag(node *html.Node) string {

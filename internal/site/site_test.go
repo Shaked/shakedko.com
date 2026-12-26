@@ -24,7 +24,7 @@ var repository = os.DirFS("../..")
 
 func buildSite(t *testing.T, source fs.FS, base string) Files {
 	t.Helper()
-	files, err := Build(source, base, time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC))
+	files, err := Build(source, base, time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), "0123456789abcdef")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -107,6 +107,23 @@ func TestLanguages(t *testing.T) {
 		page := parse(t, files, name).one(t, "html")
 		equal(t, name, page.attr("lang")+" "+page.attr("dir"), want)
 	}
+}
+
+func TestLastUpdate(t *testing.T) {
+	files := buildSite(t, repository, "")
+	for name, want := range map[string]string{
+		"index.html":    "Updated Jan 2, 2026 · 0123456",
+		"he/index.html": "עודכן 2 בינואר 2026 · 0123456",
+	} {
+		updated := parse(t, files, name).one(t, "p.site-updated")
+		equal(t, name, updated.text(), want)
+		equal(t, name+" commit", updated.one(t, "a").attr("href"), "https://github.com/shaked/shakedko.com/commit/0123456789abcdef")
+	}
+	files, err := Build(repository, "", time.Now(), "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	equal(t, "links without a version", len(parse(t, files, "index.html").one(t, "p.site-updated").all("a")), 0)
 }
 
 func TestNavigation(t *testing.T) {
@@ -497,7 +514,7 @@ func TestRejectedPosts(t *testing.T) {
 		"cannot read":              {good: xPost + "\n{% include other.html %}\n"},
 		"two pages would be":       {"_posts_en/2023-01-01-b.md": "---\ntitle: B\ndate: 2023-01-01\nredirect_from: [/index.html]\n---\nText\n"},
 	} {
-		_, err := Build(fixture(t, posts), "", time.Now())
+		_, err := Build(fixture(t, posts), "", time.Now(), "")
 		if err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("got error %v, want %q", err, want)
 		}

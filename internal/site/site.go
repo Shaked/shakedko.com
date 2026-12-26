@@ -21,6 +21,7 @@ type Site struct {
 	config    Config
 	base      string
 	built     time.Time
+	version   string
 	posts     map[string][]*Post
 	postTypes map[string]PostType
 	tweets    map[string]Tweet
@@ -31,9 +32,10 @@ type Site struct {
 // Files maps each path of the finished site to its content.
 type Files map[string][]byte
 
-// Build renders the site for an address below base, such as /shakedko.
-func Build(source fs.FS, base string, now time.Time) (Files, error) {
-	s := &Site{base: strings.TrimSuffix(base, "/"), built: now.UTC()}
+// Build renders the site for an address below base, such as /shakedko. The
+// footer shows now and version, a commit, which may be empty.
+func Build(source fs.FS, base string, now time.Time, version string) (Files, error) {
+	s := &Site{base: strings.TrimSuffix(base, "/"), built: now.UTC(), version: version}
 	if s.base != "" && !strings.HasPrefix(s.base, "/") {
 		return nil, fmt.Errorf("base address %q must start with /", base)
 	}
@@ -115,6 +117,12 @@ type page struct {
 
 // Config gives templates the settings of the site.
 func (s *Site) Config() Config { return s.config }
+
+// Built is when the site was last updated.
+func (s *Site) Built() time.Time { return s.built }
+
+// Version is the commit the site was built from, or empty.
+func (s *Site) Version() string { return s.version }
 
 // HasTweet reports whether the page needs X's script.
 func (p page) HasTweet() bool { return strings.Contains(string(p.Content), "twitter-tweet") }
